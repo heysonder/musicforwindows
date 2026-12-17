@@ -5,8 +5,8 @@ const by=t=>t.artist||t.al.artist;
 // playlists in the library you're using
 const LISTS=[];
 const ACC={Pink:['#d4246b','#ff6a9c'],Blue:['#0a64c8','#62b1ff'],Violet:['#6a45d8','#b39bff'],Green:['#0b7a55','#4fd6a2']};
-const S={setup:0,autoplay:true,fade:false,match:true,tray:true,tabS:'look',cine:false,cineLyrics:false,sync:false,plMode:'apple',icons:{},n:120,signed:false,auth:'',authMsg:'',style:'clean',pxArt:true,rpc:false,dir:'sidebar',theme:'dark',acc:'Pink',view:{t:'albums'},back:[],q:'',open:null,queue:[],qi:0,pos:0,playing:false,panel:null,tab:'queue',lib:null,plist:null,adding:false,addq:'',mini:false,shuffle:false,repeat:false,vol:70,liked:new Set()};
-const KEEP=['style','pxArt','rpc','dir','theme','acc','vol','shuffle','repeat','signed','setup','plMode','icons','sync','autoplay','fade','match','cineLyrics','tray'];
+const S={setup:0,autoplay:true,fade:false,match:true,tray:true,tabS:'look',cine:false,cineLyrics:false,sync:false,words:false,plMode:'apple',icons:{},n:120,signed:false,auth:'',authMsg:'',style:'clean',pxArt:true,rpc:false,dir:'sidebar',theme:'dark',acc:'Pink',view:{t:'albums'},back:[],q:'',open:null,queue:[],qi:0,pos:0,playing:false,panel:null,tab:'queue',lib:null,plist:null,adding:false,addq:'',mini:false,shuffle:false,repeat:false,vol:70,liked:new Set()};
+const KEEP=['style','pxArt','rpc','dir','theme','acc','vol','shuffle','repeat','signed','setup','plMode','icons','sync','words','autoplay','fade','match','cineLyrics','tray'];
 const saved=Store.load();
 KEEP.forEach(k=>{if(saved[k]!==undefined)S[k]=saved[k]});
 if(!['sidebar','covers','compact'].includes(S.dir))S.dir='sidebar';
@@ -84,7 +84,7 @@ const pages={
   look:()=>`<section><h2>Style</h2><div class="cards${MARBLE?"":" two"}">${styleCards()}</div></section><section><h2>Layout</h2><div class="cards">${layoutCards('setdir')}</div></section>
     <section class="box">${item('Appearance','',seg('settheme',S.theme,[['light','Light'],['dark','Dark']],'Appearance'))}${item('Accent color','',swatches())}${item('Match the album cover','Albums and playlists take on the color of their cover.',sw('match',S.match,'Match the album cover'))}${S.style==='pixel'?item('Pixelated album covers','',sw('pxart',S.pxArt,'Pixelated album covers')):''}</section>`,
   library:()=>`${Lib.on?`<section><h2>Which library to use</h2><div class="cards two">${libraryCards()}</div></section>`:''}<section class="box">${item('Apple Music',S.authMsg?esc(S.authMsg):S.auth==='ok'?'You\u2019re signed in.':'Sign in to play full songs and see your library.',S.auth==='ok'?'<button class="btn" data-act="signout" data-v="">Sign out</button>':`<button class="btn pri" data-act="signin" data-v=""${S.auth==='busy'?' disabled':''}>${S.auth==='busy'?(S.signed?'Connecting\u2026':'Waiting for Apple\u2026'):'Sign in'}</button>`)}</section>`,
-  playback:()=>`<section class="box">${Lib.on?item('AutoPlay','Similar songs play when your queue ends.',sw('autoplay',S.autoplay,'AutoPlay')):''}${item('Fade between songs','Each song eases out, and the next one eases in.',sw('fade',S.fade,'Fade between songs'))}${item('Lyrics follow the song','Apple\u2019s rules may not allow this, so it starts off.',sw('sync',S.sync,'Lyrics follow the song'))}</section>`,
+  playback:()=>`<section class="box">${Lib.on?item('AutoPlay','Similar songs play when your queue ends.',sw('autoplay',S.autoplay,'AutoPlay')):''}${item('Fade between songs','Each song eases out, and the next one eases in.',sw('fade',S.fade,'Fade between songs'))}${item('Lyrics follow the song','Apple\u2019s rules may not allow this, so it starts off.',sw('sync',S.sync,'Lyrics follow the song'))}${S.sync?item('Light up word by word','The timing inside each line is a guess, so it can drift.',sw('words',S.words,'Light up word by word')):''}</section>`,
   discord:()=>`<section class="box">${item('Show what I\u2019m playing','Friends see this on your profile while a song plays.',sw('rpc',S.rpc,'Show what I\u2019m playing on Discord'))}</section>${S.rpc?`<section><h2>What friends see</h2>${discord()}</section>`:''}`,
   app:()=>`<section class="box">${item(`Version ${VERSION}`,S.upMsg||'Updates download by themselves.',S.update?'<button class="btn pri" data-act="update" data-v="">Restart to update</button>':'<button class="btn" data-act="checkup" data-v="">Check for updates</button>')}${item('Setup','Pick your look and library again.','<button class="btn" data-act="again" data-v="">Run setup again</button>')}${item('Keep playing when closed','X hides the app by the clock. Right-click its icon there to quit.',sw('tray',S.tray,'Keep playing when closed'))}${item('Something not working?','Copies a list of recent problems. It never includes your sign-in.','<button class="btn" data-act="copylog" data-v="">Copy report</button>')}</section>`};
 const settings=()=>{const wide=S.tabS==='look'||S.tabS==='library';return `${S.style==='marble'&&S.dir!=='compact'&&!wide?`<div class="guard">${statue('ares')}</div>`:''}<h1>Settings</h1><div class="stabs" role="tablist">${Object.entries(PAGES).map(([k,n])=>`<button role="tab" data-act="setpage" data-v="${k}" aria-selected="${S.tabS===k}">${n}${k==='app'&&S.update?' \u2022':''}</button>`).join('')}</div><div class="spage${wide?' wide':''}">${pages[S.tabS]()}</div>`};
@@ -145,7 +145,7 @@ const lyrics=()=>{const t=cur(),l=t===NONE?null:Words.of(t);
   if(!l)return empty('Nothing playing','Play a song to see its lyrics.','apollo');if(l.busy)return loadLyrics;if(l.err)return empty('Couldn\u2019t load the lyrics','Check your internet, then open them again.','apollo');
   if(l.none)return empty(l.instrumental?'No words in this one':'No lyrics for this song',l.instrumental?'It\u2019s an instrumental.':'Nobody has added them yet.','apollo');
   const words=(w,k)=>w.split(' ').map(x=>`<i>${esc(x)}</i>`).join(' ');
-  if(S.sync&&l.lines)return `<div class="lyr timed">${l.lines.map((x,i)=>`<button class="${x.echo?'echo':''}" data-act="line" data-v="${x.t}" data-i="${i}">${x.text?words(x.text):'\u266a'}</button>${x.back?`<button class="echo" data-act="line" data-v="${x.back.t}" data-i="${i}" data-back="1">${words(x.back.text)}</button>`:''}`).join('')}<p class="src">Lyrics from LRCLIB</p></div>`;
+  if(S.sync&&l.lines)return `<div class="lyr timed${S.words?' words':''}">${l.lines.map((x,i)=>`<button class="${x.echo?'echo':''}" data-act="line" data-v="${x.t}" data-i="${i}">${x.text?words(x.text):'\u266a'}</button>${x.back?`<button class="echo" data-act="line" data-v="${x.back.t}" data-i="${i}" data-back="1">${words(x.back.text)}</button>`:''}`).join('')}<p class="src">Lyrics from LRCLIB</p></div>`;
   return `<div class="lyr">${l.text.split(/\n\s*\n/).map(v=>`<p>${esc(v.trim()).replace(/\n/g,'<br>').replace(/\([^()]+\)/g,'<small>$&</small>')}</p>`).join('')}<p class="src">Lyrics from LRCLIB</p></div>`};
 
 let rested=0;
@@ -162,8 +162,8 @@ const Clock={p:0,t:0,heard:0,seen:null,whole:0,go:false,
     this.heard=n;const off=s-p;this.p=Math.abs(off)>.4?s:p+Math.max(-.02,Math.min(.06,off*.2))}
 };
 const follow=jump=>{const root=S.cine?$('#cine'):$('#win'),b=root.querySelectorAll('.lyr.timed button'),l=cur().ly?.lines;if(!b.length||!l)return;const p=Clock.now()+.08;let main=null;
-  b.forEach(e=>{const x=l[e.dataset.i],o=e.dataset.back?x.back:x,on=p>=o.t&&p<o.end;if(on&&!x.echo&&!e.dataset.back)main=e;
-    if(on!==e.classList.contains('on')){e.classList.toggle('on',on);if(!on)e.querySelectorAll('i').forEach(w=>w.style.removeProperty('--f'))}if(!on)return;
+  b.forEach(e=>{const x=l[e.dataset.i],o=e.dataset.back?x.back:x,on=p>=(S.words?o:x).t&&p<o.end;if(on&&!x.echo&&!e.dataset.back)main=e;
+    if(on!==e.classList.contains('on')){e.classList.toggle('on',on);if(!on)e.querySelectorAll('i').forEach(w=>w.style.removeProperty('--f'))}if(!on||!S.words)return;
     // words light up one after another, each for as long as it takes to sing
     if(!e.words){let n=0;e.words=[...e.querySelectorAll('i')].map(w=>{const k=Words.beats(w.textContent),r={w,at:n,k};n+=k+Words.rest(w.textContent);return r});e.beats=n||1}
     const at=(p-o.t)/o.sung*e.beats;for(const {w,at:from,k} of e.words){const v=(Math.max(0,Math.min(1,(at-from)/k))*100).toFixed(1)+'%';if(w.style.getPropertyValue('--f')!==v)w.style.setProperty('--f',v)}});
@@ -348,7 +348,7 @@ const A={
   toggle(){toggle()},next(){step(1)},prev(){step(-1)},
   shuffle(){S.shuffle=!S.shuffle;if(S.shuffle)S.queue=[...S.queue.slice(0,S.qi+1),...mix(S.queue.slice(S.qi+1))];Player.requeue()},
   repeat(){S.repeat=!S.repeat;Player.requeue()},heart(v){const t=TRACKS[v],on=!S.liked.has(t.i);on?S.liked.add(t.i):S.liked.delete(t.i);if(Lib.on)Lib.rate(t,on);toast(on?'Added to Favorites':'Removed from Favorites')},like(){const t=cur(),i=t.i;if(t===NONE)return;S.liked.has(i)?S.liked.delete(i):S.liked.add(i);Moves.heart(S.liked.has(i));if(Lib.on)Lib.rate(t,S.liked.has(i))},
-  panel(v){S.panel=S.panel===v?null:v},line(v){rested=0;seekTo(+v);tick()},sync(){S.sync=!S.sync},
+  panel(v){S.panel=S.panel===v?null:v},line(v){rested=0;seekTo(+v);tick()},sync(){S.sync=!S.sync},words(){S.words=!S.words},
   tab(v){S.tab=v;S.q='';draw(true);return 1},lib(v){S.lib=+v;draw(true);return 1},adding(){S.adding=!S.adding;draw();if(S.adding){$('.addbox').scrollIntoView({block:'nearest'});$('#addq').focus({preventScroll:true})}return 1},plist(v){S.addq='';S.plist=v==='favs'?v:+v;draw(true);return 1},libback(){S.lib=S.plist=null;draw(true);return 1},
   mini(){S.mini=!S.mini;shell();return 1},
   mnext(v){S.queue.splice(S.qi+1,0,+v);if(S.autoFrom!=null)S.autoFrom++;Player.requeue();toast('Playing next')},madd(v){if(S.autoFrom!=null&&S.autoFrom>S.qi)S.queue.splice(S.autoFrom++,0,+v);else S.queue.push(+v);Player.requeue();toast('Added to queue')},
