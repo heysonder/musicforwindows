@@ -234,7 +234,10 @@ function draw(reset){
   if(S.setup!=null)drawSetup();
   else if(S.dir==='compact'&&S.mini){$('#pl').innerHTML=now()+ib('prev','prev','Previous')+playB()+ib('next','next','Next')+ib('mini','mini','Full player')+seek()}
   else{const ov=$('.vol'),same=ov&&ov.dataset.s===S.style+S.dir;$('#pl').innerHTML=player();const nv=$('.vol');if(nv){if(same)nv.replaceWith(ov);$('.vol').dataset.s=S.style+S.dir;showVol()}const ps=$('.pls'),py0=ps?ps.scrollTop:0;nav();if(ps)$('.pls').scrollTop=py0;
-    const m=$('#main'),y=m.scrollTop;const html=S.dir==='compact'?compactMain():main();if(m.shown!==html)m.classList.toggle('arrive',!!S.arrive);S.arrive=false;if(put(m,html)||reset)m.scrollTop=reset?0:y;
+    const m=$('#main'),y=m.scrollTop;const html=S.dir==='compact'?compactMain():main();if(m.shown!==html)m.classList.toggle('arrive',!!S.arrive);S.arrive=false;const fresh=put(m,html);
+    // an album opens once: redrawing it, like when a song starts, picks the animation up where it was
+    const o=$('#main .open');if(!o)m.opened=null;else if(m.opened!==S.open){m.opened=S.open;m.openedAt=performance.now()}else if(fresh)o.style.animationDelay=m.openedAt-performance.now()+'ms';
+    if(fresh||reset)m.scrollTop=reset?0:y;
     const rgb=pageRgb();m.classList.toggle('tinted',!!rgb);if(rgb)m.style.setProperty('--tint',tint(rgb));
     const p=$('#panel');if(p){const py=p.scrollTop;p.hidden=!S.panel;p.innerHTML=S.panel?(S.panel==='queue'?ptop('Up next')+queue():ptop('Lyrics')+lyrics()+(S.style==='marble'&&cur().ly?.text?`<div class="sing">${statue('apollo')}</div>`:'')):'';p.scrollTop=S.panel==='lyrics'&&S.lyFor!==cur().i?0:py;S.lyFor=cur().i;if(S.panel==='lyrics')follow(true)}}
   Cine.draw();if(Moves.was!==null&&Moves.was!==S.playing)Moves.toggle();Moves.was=S.playing;
