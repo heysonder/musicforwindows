@@ -1,7 +1,7 @@
 'use strict';
 if(/Mac/.test(navigator.platform))document.documentElement.classList.add('mac');
 // Everything that isn't drawing: sound, Windows, Discord, and remembering settings.
-const VERSION='0.2.10';
+const VERSION='0.2.11';
 // Marble is a private style. It isn't part of the app: main.rs says where its files are when this PC has them.
 const MARBLE=window.MARBLE||'';
 if(MARBLE){const l=document.createElement('link');l.rel='stylesheet';l.href=MARBLE+'marble.css';document.querySelector('link[href="app.css"]').before(l)}
