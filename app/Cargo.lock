@@ -2016,7 +2016,7 @@ dependencies = [
 
 [[package]]
 name = "music"
-version = "0.2.12"
+version = "0.2.13"
 dependencies = [
  "discord-rich-presence",
  "serde",
