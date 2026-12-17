@@ -116,7 +116,7 @@ body{user-select:none}input{user-select:text}
 
 /* lyrics light up word by word; backing vocals are smaller, grayer, and keep their own time */
 .lyr.timed button{opacity:1;color:var(--text)}.lyr.timed button i{font-style:normal;color:color-mix(in srgb,currentColor 36%,transparent)}
-.lyr.timed button.on i{background:linear-gradient(90deg,var(--text) var(--f,0%),color-mix(in srgb,var(--text) 36%,transparent) calc(var(--f,0%) + 12%));-webkit-background-clip:text;background-clip:text;color:transparent}.lyr.timed button:hover:not(.on) i{color:color-mix(in srgb,currentColor 70%,transparent)}
+.lyr.timed button.on i{background:linear-gradient(90deg,var(--text) calc(var(--f,0%)*1.2 - 20%),color-mix(in srgb,var(--text) 36%,transparent) calc(var(--f,0%)*1.2));-webkit-background-clip:text;background-clip:text;color:transparent}.lyr.timed button:hover:not(.on) i{color:color-mix(in srgb,currentColor 70%,transparent)}
 .lyr.timed .echo{font-size:.68em;font-weight:600;padding:0 0 8px;margin-top:-4px;--text:var(--dim)}.lyr.timed .echo:not(.on) i{color:color-mix(in srgb,var(--dim) 45%,transparent)}
 .lyr small{font-size:.74em;color:var(--dim);font-weight:500}
 

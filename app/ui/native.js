@@ -27,7 +27,9 @@ const Apple={
     if(!this.token)throw new Error('This copy of the app isn\u2019t set up for Apple Music yet.');
     if(!window.MusicKit)await this.within(new Promise((ok,no)=>{document.addEventListener('musickitloaded',ok,{once:true});
       const s=document.createElement('script');s.src='https://js-cdn.music.apple.com/musickit/v3/musickit.js';s.onerror=()=>no(new Error('Couldn\u2019t reach Apple Music. Check your internet and try again.'));document.head.append(s)}),30000,'Apple Music took too long to answer. Try again.');
-    return this.kit=await MusicKit.configure({developerToken:this.token,app:{name:'cmf music',build:VERSION}})},
+    return this.kit=await MusicKit.configure({developerToken:this.token,app:{name:'cmf music',build:VERSION},
+      // without this Apple rounds the song's position to whole seconds
+      features:['player-accurate-timing']})},
   async signIn(){const k=await this.connect();
     try{await this.within(k.authorize(),150000,'Apple didn\u2019t finish signing you in. Try again.')}
     catch(e){console.error('sign-in',e);throw new Error(/AUTHORIZATION_ERROR|unauthorized/i.test(`${e.name} ${e.errorCode} ${e.message}`)?'Apple turned down the sign-in. Try again.':e.message||'Sign-in didn\u2019t work. Try again.')}

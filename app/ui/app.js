@@ -5,7 +5,7 @@ const by=t=>t.artist||t.al.artist;
 // playlists in the library you're using
 const LISTS=[];
 const ACC={Pink:['#d4246b','#ff6a9c'],Blue:['#0a64c8','#62b1ff'],Violet:['#6a45d8','#b39bff'],Green:['#0b7a55','#4fd6a2']};
-const S={setup:0,autoplay:true,fade:false,match:true,tray:true,posAt:0,tabS:'look',cine:false,cineLyrics:false,sync:false,plMode:'apple',icons:{},n:120,signed:false,auth:'',authMsg:'',style:'clean',pxArt:true,rpc:false,dir:'sidebar',theme:'dark',acc:'Pink',view:{t:'albums'},back:[],q:'',open:null,queue:[],qi:0,pos:0,playing:false,panel:null,tab:'queue',lib:null,plist:null,adding:false,addq:'',mini:false,shuffle:false,repeat:false,vol:70,liked:new Set()};
+const S={setup:0,autoplay:true,fade:false,match:true,tray:true,tabS:'look',cine:false,cineLyrics:false,sync:false,plMode:'apple',icons:{},n:120,signed:false,auth:'',authMsg:'',style:'clean',pxArt:true,rpc:false,dir:'sidebar',theme:'dark',acc:'Pink',view:{t:'albums'},back:[],q:'',open:null,queue:[],qi:0,pos:0,playing:false,panel:null,tab:'queue',lib:null,plist:null,adding:false,addq:'',mini:false,shuffle:false,repeat:false,vol:70,liked:new Set()};
 const KEEP=['style','pxArt','rpc','dir','theme','acc','vol','shuffle','repeat','signed','setup','plMode','icons','sync','autoplay','fade','match','cineLyrics','tray'];
 const saved=Store.load();
 KEEP.forEach(k=>{if(saved[k]!==undefined)S[k]=saved[k]});
@@ -149,13 +149,24 @@ const lyrics=()=>{const t=cur(),l=t===NONE?null:Words.of(t);
   return `<div class="lyr">${l.text.split(/\n\s*\n/).map(v=>`<p>${esc(v.trim()).replace(/\n/g,'<br>').replace(/\([^()]+\)/g,'<small>$&</small>')}</p>`).join('')}<p class="src">Lyrics from LRCLIB</p></div>`};
 
 let rested=0;
-// the song's position right now, filled in between the player's few updates a second
-const posNow=()=>S.pos+(S.playing&&!Wait.on&&!S.drag?Math.min(.5,(performance.now()-S.posAt)/1000):0);
-const follow=jump=>{const root=S.cine?$('#cine'):$('#win'),b=root.querySelectorAll('.lyr.timed button'),l=cur().ly?.lines;if(!b.length||!l)return;const p=posNow()+.08;let main=null;
-  b.forEach(e=>{const x=l[e.dataset.i],o=e.dataset.back?x.back:x,on=p>=o.t&&p<o.end,was=e.classList.contains('on');if(on&&!x.echo&&!e.dataset.back)main=e;
-    if(!on){if(was){e.classList.remove('on');e.querySelectorAll('i').forEach(w=>w.style.removeProperty('--f'))}return}if(!was)e.classList.add('on');
-    // words light up one after another; longer words take longer
-    const at=(p-o.t)/o.sung,ws=e.querySelectorAll('i');let n=0;const all=[...ws].reduce((a,w)=>a+w.textContent.length+1.5,0);ws.forEach(w=>{const k=w.textContent.length+1.5,f=Math.max(0,Math.min(1,(at*all-n)/k));n+=k;const v=(f*100).toFixed(0)+'%';if(w.dataset.f!==v||jump){w.dataset.f=v;w.style.setProperty('--f',v)}})});
+// The song's position right now. It runs by itself between the player's few updates a second, and leans gently toward
+// each one, so it never stops or jumps unless the song does.
+const Clock={p:0,t:0,heard:0,seen:null,whole:0,go:false,
+  now(){const n=performance.now(),go=S.playing&&!Wait.on&&!S.drag;
+    if(S.pos!==this.seen){this.p=this.seen=S.pos;this.heard=n;this.whole=0}
+    else if(go&&this.go&&n-this.heard<1500)this.p+=Math.max(0,n-this.t)/1000;
+    this.t=n;this.go=go;return this.p},
+  hear(s){const p=this.now(),n=performance.now(),old=this.seen;this.seen=S.pos=s;
+    // several whole seconds in a row means they're being rounded: the real time is only known when the number changes
+    this.whole=Number.isInteger(s)?this.whole+(s!==old):0;if(this.whole>2){if(s===old)return;s=Math.max(0,s-.4)}
+    this.heard=n;const off=s-p;this.p=Math.abs(off)>.4?s:p+Math.max(-.02,Math.min(.06,off*.2))}
+};
+const follow=jump=>{const root=S.cine?$('#cine'):$('#win'),b=root.querySelectorAll('.lyr.timed button'),l=cur().ly?.lines;if(!b.length||!l)return;const p=Clock.now()+.08;let main=null;
+  b.forEach(e=>{const x=l[e.dataset.i],o=e.dataset.back?x.back:x,on=p>=o.t&&p<o.end;if(on&&!x.echo&&!e.dataset.back)main=e;
+    if(on!==e.classList.contains('on')){e.classList.toggle('on',on);if(!on)e.querySelectorAll('i').forEach(w=>w.style.removeProperty('--f'))}if(!on)return;
+    // words light up one after another, each for as long as it takes to sing
+    if(!e.words){let n=0;e.words=[...e.querySelectorAll('i')].map(w=>{const k=Words.beats(w.textContent),r={w,at:n,k};n+=k+Words.rest(w.textContent);return r});e.beats=n||1}
+    const at=(p-o.t)/o.sung*e.beats;for(const {w,at:from,k} of e.words){const v=(Math.max(0,Math.min(1,(at-from)/k))*100).toFixed(1)+'%';if(w.style.getPropertyValue('--f')!==v)w.style.setProperty('--f',v)}});
   if(!main)return;const box=main.closest('.panel,.main');if(box.at===main&&!jump)return;box.at=main;
   // if you scrolled to read something, wait before taking over again
   if(performance.now()-rested<3500&&!jump)return;const o=main.getBoundingClientRect(),q=box.getBoundingClientRect();box.scrollTo({top:box.scrollTop+o.top-q.top-q.height*.35,behavior:jump||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
@@ -361,7 +372,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key===' '&&!e.target.closest('input,button')){e.preventDefault();toggle();draw()}});
 document.addEventListener('change',e=>{if(e.target.classList?.contains('seekbar')){S.drag=false;seekTo(+e.target.value)}save()});
 const wire=()=>{
-  let heard=-1;Player.onTime=s=>{if(s!==heard){if(s>0)Wait.set(false);heard=s;S.posAt=performance.now()}if(!S.drag){S.pos=s;tick()}if(S.fade)Player.volume(S.vol)};
+  let heard=-1;Player.onTime=s=>{if(s!==heard){if(s>0)Wait.set(false);heard=s}if(!S.drag){Clock.hear(s);tick()}if(S.fade)Player.volume(S.vol)};
   Player.onEnd=()=>{step(1);draw()};
   Player.onError=()=>{Wait.set(false);S.playing=false;announce();draw();toast(navigator.onLine?'This song won\u2019t play. Try another one.':'You\u2019re offline. Connect to play music.')};
   Player.onChange=()=>{announce();draw()};

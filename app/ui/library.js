@@ -206,7 +206,16 @@ const ApplePlayer={
 const Words={
   // Timed lines, with backing vocals split off. LRCLIB marks them with (parentheses) and only times whole lines, so a
   // backing part inside a line is placed by where it sits in the words; one on its own line keeps its real time.
-  timed(raw,dur){const sung=(w,room)=>Math.max(.35,Math.min(room,.45+w.length*.075)),L=raw.split('\n').map(x=>x.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/)).filter(Boolean).map(m=>({t:+m[1]*60+ +m[2],text:m[3].trim()})).sort((a,b)=>a.t-b.t);
+  // Nothing says when each word is sung, so it's worked out: syllables per word, at the speed this song's own lines go by.
+  beats(w){const s=w.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');if(!s)return .3;if(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u1100-\u11ff]/.test(s))return Math.max(1,[...w.replace(/[^\p{L}\p{N}]/gu,'')].length);
+    if(!/[a-z]/.test(s))return Math.max(1,s.length/2.5);return Math.max(1,(s.replace(/([^aeiouyl])e$/,'$1').match(/[aeiouy]+/g)||[]).length)},
+  rest:w=>/[,;:.?!\u2026\u2014]['"\u2019\u201d]?$/.test(w)?.6:0,
+  length(w){return w.split(/\s+/).filter(Boolean).reduce((a,x)=>a+this.beats(x)+this.rest(x),0)||1},
+  timed(raw,dur){const L=raw.split('\n').map(x=>x.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/)).filter(Boolean).map(m=>({t:+m[1]*60+ +m[2],text:m[3].trim()})).sort((a,b)=>a.t-b.t);
+    const speeds=L.slice(0,-1).map((x,i)=>[L[i+1].t-x.t,this.length(x.text),x.text]).filter(([g,n,w])=>w&&n>=3&&g>.4).map(([g,n])=>g/n).sort((a,b)=>a-b);
+    const speed=speeds.length<5?.3:Math.max(.1,Math.min(.8,speeds[Math.floor(speeds.length*.45)]));
+    // a line that nearly fills its time is stretched to fit; one with a long gap after it ends when the singing would
+    const sung=(w,room)=>{const d=this.length(w)*speed;return Math.max(.35,Math.min(room*.95,room<d*1.5?Math.max(d,room*.85):d))};
     L.forEach((x,i)=>{x.echo=i>0&&/^\(.+\)$/.test(x.text)&&!/\).+\(/.test(x.text)});
     return L.map((x,i)=>{const next=L[i+1]?.t??(dur||x.t+6),lead=x.echo?next:L.slice(i+1).find(y=>!y.echo)?.t??(dur||x.t+6);const o={...x,end:Math.max(x.echo?next:lead,x.t+.3)};
       if(x.echo)o.text=x.text.slice(1,-1);
