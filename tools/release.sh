@@ -23,4 +23,7 @@ if [[ -f $ROOT/token.txt ]] && grep -qaF "$(<$ROOT/token.txt)" $OUT/cmf-music-se
 SIG="$(<"$B/cmf music_${V}_x64-setup.exe.sig")" V=$V NOTES=$NOTES REPO=$REPO node -e '
 const e=process.env;require("fs").writeFileSync(process.argv[1]+"/latest.json",JSON.stringify({version:e.V,notes:e.NOTES,pub_date:new Date().toISOString(),platforms:{"windows-x86_64":{signature:e.SIG,url:`https://github.com/${e.REPO}/releases/download/v${e.V}/cmf-music-setup.exe`}}},null,2))' $OUT
 [[ $DRY == 1 ]] && { echo "dry run: $OUT"; ls -la $OUT; exit 0 }
+# the version bump goes up first, so the tag points at the code that was built
+git -C $ROOT commit -q -m "Release $V" -- app/Cargo.toml app/Cargo.lock app/tauri.conf.json app/ui/native.js || true
+git -C $ROOT push -q origin main
 gh release create "v$V" $OUT/cmf-music-setup.exe $OUT/latest.json --repo $REPO --title "cmf music $V" --notes "$NOTES"
