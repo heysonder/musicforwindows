@@ -1,0 +1,67 @@
+/* Pixel style. Everything is scoped to data-style=pixel, so the Clean style is untouched. 1 cell = 2px. */
+@font-face{font-family:"Jersey 10";src:url(jersey-10.woff2) format("woff2")}
+[data-style=pixel] .win,[data-style=pixel] .menu{font-family:"Jersey 10","Segoe UI",sans-serif;font-size:20px;line-height:1.1;font-synthesis:none;-webkit-font-smoothing:none}
+[data-style=pixel] .win *{border-radius:0!important}
+[data-style=pixel] .win h1{font-family:inherit;font-weight:400;font-size:40px;line-height:1;letter-spacing:0}
+[data-style=pixel] .win img{image-rendering:pixelated}
+[data-style=pixel] svg.px{width:24px;height:24px}
+[data-style=pixel] .cap svg.px{width:12px;height:12px}
+[data-style=pixel] .go svg.px,[data-style=pixel] .compact .play svg.px{width:36px!important;height:36px!important}
+[data-style=pixel] .appi svg.px{width:32px;height:32px}
+[data-style=pixel] .appi{margin-left:2px}
+
+/* stepped corners: four edge shadows that never meet */
+[data-style=pixel] .win{border-radius:0;--e:#0e0f12;box-shadow:0 -4px var(--e),0 4px var(--e),-4px 0 var(--e),4px 0 var(--e),8px 12px 0 4px #0004}
+[data-style=pixel] .sidebar .pl{border:0;--e:#0e0f12;box-shadow:0 -4px var(--e),0 4px var(--e),-4px 0 var(--e),4px 0 var(--e),inset 0 2px var(--hi),inset 0 -2px var(--lo)}
+[data-style=pixel]{--hi:#ffffff2e;--lo:#0000004d}
+[data-style=pixel][data-theme=light]{--hi:#fff;--lo:#00000026}
+[data-style=pixel][data-theme=light] .win,[data-style=pixel][data-theme=light] .sidebar .pl{--e:#4b5260}
+[data-style=pixel] .btn,[data-style=pixel] .play{--e:#0e0f12;box-shadow:0 -2px var(--e),0 2px var(--e),-2px 0 var(--e),2px 0 var(--e),inset 2px 2px var(--hi),inset -2px -2px var(--lo)}
+[data-style=pixel] .btn{height:36px;margin:2px;padding:0 14px 0 10px}
+[data-style=pixel] .btn:active,[data-style=pixel] .play:active{box-shadow:0 -2px var(--e),0 2px var(--e),-2px 0 var(--e),2px 0 var(--e),inset 2px 2px var(--lo)}
+[data-style=pixel] .find{border:0;margin-left:2px;margin-right:2px;box-shadow:0 -2px var(--track),0 2px var(--track),-2px 0 var(--track),2px 0 var(--track)}
+[data-style=pixel] .find:focus-within{box-shadow:0 -2px var(--accent),0 2px var(--accent),-2px 0 var(--accent),2px 0 var(--accent)}
+[data-style=pixel] .covers .tb .find{margin:0}
+[data-style=pixel] .tab svg.px{width:12px;height:12px}
+[data-style=pixel] .nav[aria-current=page]{box-shadow:0 -2px var(--sel),0 2px var(--sel)}
+[data-style=pixel] .nav{margin:2px 0}
+[data-style=pixel] .side h2,[data-style=pixel] .alb span,[data-style=pixel] .row.art .dim,[data-style=pixel] .np .tm,[data-style=pixel] .scrub,[data-style=pixel] .compact .meta b{font-size:20px}
+[data-style=pixel] .panel h2{font-size:20px;font-weight:400}
+[data-style=pixel] .np img{width:40px;height:40px}
+[data-style=pixel] .now img{width:60px;height:60px}
+[data-style=pixel] .covers .alb[aria-expanded=true] img{box-shadow:0 -4px var(--accent),0 4px var(--accent),-4px 0 var(--accent),4px 0 var(--accent)}
+[data-style=pixel] .lyr{font-size:30px;line-height:1}
+
+/* progress and volume become a row of cells */
+[data-style=pixel] .win input[type=range]{--gap:var(--win)}
+[data-style=pixel] .sidebar .pl input[type=range]{--gap:var(--bar)}
+[data-style=pixel] .covers .pl input[type=range]{--gap:var(--layer)}
+[data-style=pixel] .win input[type=range]::-webkit-slider-runnable-track{height:8px;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--gap) 6px 8px) 0 0/round(down,100%,8px) 100% no-repeat,linear-gradient(var(--hi) 0 2px,transparent 2px 6px,var(--lo) 6px) 0 0/round(down,100%,8px) 100% no-repeat,linear-gradient(to right,var(--accent) round(nearest,var(--p),8px),var(--track) round(nearest,var(--p),8px)) 0 0/round(down,100%,8px) 100% no-repeat}
+[data-style=pixel] .win input[type=range]::-moz-range-track{height:8px;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--gap) 6px 8px) 0 0/round(down,100%,8px) 100% no-repeat,linear-gradient(to right,var(--accent) round(nearest,var(--p),8px),var(--track) round(nearest,var(--p),8px)) 0 0/round(down,100%,8px) 100% no-repeat}
+[data-style=pixel] .win input[type=range]::-webkit-slider-thumb{width:8px;height:16px;border-radius:0}
+[data-style=pixel] .win input[type=range]::-moz-range-thumb{width:8px;height:16px;border-radius:0}
+[data-style=pixel] .menu{border-radius:0;border:0;box-shadow:0 -2px var(--track),0 2px var(--track),-2px 0 var(--track),2px 0 var(--track),6px 6px 0 #0004}
+[data-style=pixel] .menu button{border-radius:0}
+[data-style=pixel] .side{padding-top:2px}
+[data-style=pixel] .np p{line-height:20px}
+[data-style=pixel] .np input{margin-top:4px}
+[data-style=pixel] .compact .big{width:min(100%,max(150px,calc(100vh - 500px)));height:auto;max-height:none;min-height:0}
+[data-style=pixel] .tog{box-shadow:0 -2px var(--track),0 2px var(--track),inset 2px 2px var(--lo)}
+[data-style=pixel] .tog[aria-checked=true]{box-shadow:0 -2px var(--accent),0 2px var(--accent),inset 2px 2px var(--hi)}
+/* playlists */
+[data-style=pixel] .dlg,[data-style=pixel] .toast{font-family:"Jersey 10","Segoe UI",sans-serif;font-size:20px;line-height:1.1;font-synthesis:none;-webkit-font-smoothing:none;border-radius:0}
+[data-style=pixel] .dlg *{border-radius:0}
+[data-style=pixel] .dlg{border:0;overflow:visible;box-shadow:0 -4px #0e0f12,0 4px #0e0f12,-4px 0 #0e0f12,4px 0 #0e0f12,10px 14px 0 #0005}
+[data-style=pixel] .dlg h1{font-family:inherit;font-weight:400;font-size:40px;line-height:1;letter-spacing:0}
+[data-style=pixel] .dlg input{border-width:2px;height:40px}
+/* blocks fill whole, so a free-sliding thumb would never line up with them */
+[data-style=pixel] .win input[type=range]::-webkit-slider-thumb{opacity:0!important}
+[data-style=pixel] .win input[type=range]::-moz-range-thumb{opacity:0!important}
+[data-style=pixel] .win input[type=range]:hover{filter:brightness(1.15)}
+[data-style=pixel] .win .hero h1{font-size:60px;line-height:.9}
+[data-style=pixel] .addbox h2,[data-style=pixel] .empty b{font-size:30px;line-height:1;font-weight:400}
+[data-style=pixel] .row.add .plus svg.px{width:24px;height:24px}
+[data-style=pixel] .win .addbox .find{margin-left:2px;margin-right:2px}
+[data-style=pixel] .sets h2{font-size:30px;font-weight:400;line-height:1}
+[data-style=pixel] .menu .ck svg.px{width:24px;height:24px}
+[data-style=pixel] .set small{font-size:20px}

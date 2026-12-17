@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-watch-level"
+description = "Enables the watch_level command without any pre-configured scope."
+commands.allow = ["watch_level"]
+
+[[permission]]
+identifier = "deny-watch-level"
+description = "Denies the watch_level command without any pre-configured scope."
+commands.deny = ["watch_level"]

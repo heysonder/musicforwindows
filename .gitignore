@@ -1,0 +1,17 @@
+# Apple keys and tokens never get committed
+*.p8
+*.key
+token.txt
+
+target/
+target-mac/
+dist/
+node_modules/
+.DS_Store
+/app/gen/
+/tests/*.png
+
+# stays on this machine
+/marble/
+/mockups/
+/playback-test/

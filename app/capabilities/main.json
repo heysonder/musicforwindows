@@ -1,0 +1,25 @@
+{
+  "identifier": "main",
+  "description": "What the app's own page may ask Windows to do",
+  "windows": [
+    "main"
+  ],
+  "local": false,
+  "remote": {
+    "urls": [
+      "http://localhost:4320"
+    ]
+  },
+  "permissions": [
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "allow-window-action",
+    "allow-set-layout",
+    "allow-show-playing",
+    "allow-clear-playing",
+    "allow-check-update",
+    "allow-install-update",
+    "allow-watch-level",
+    "allow-stay-in-background"
+  ]
+}

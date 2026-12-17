@@ -1,0 +1,1 @@
+{ "private": true, "scripts": { "test": "node app.test.js && node marble.test.js" }, "dependencies": { "playwright-core": "latest" } }
