@@ -13,23 +13,10 @@ const Store={
   save(o){try{localStorage.setItem('music',JSON.stringify(o))}catch(e){console.error('could not save',e)}}
 };
 
-// Plays 30-second previews of the sample library, for when nobody is signed in.
-// ApplePlayer in library.js has the same shape and takes over after sign-in.
 // Ears hear loudness on a curve, so the slider does too: halfway should sound half as loud.
 const loud=v=>(v/100)**3;
-let Player={
-  audio:new Audio(),onTime(){},onEnd(){},onError(){},
-  load(track){this.audio.src=track.preview||'';this.audio.currentTime=0},
-  play(){return this.audio.play().catch(e=>{if(e.name!=='AbortError')this.onError(e)})},
-  pause(){this.audio.pause()},
-  seek(s){this.audio.currentTime=s},
-  requeue(){},
-  volume(v){this.audio.volume=loud(v)*ease()},
-  get length(){return Number.isFinite(this.audio.duration)?this.audio.duration:30}
-};
-Player.audio.preload='auto';
-Player.audio.addEventListener('timeupdate',()=>Player.onTime(Player.audio.currentTime));
-Player.audio.addEventListener('ended',()=>Player.onEnd());
+// Silent until you sign in. Then ApplePlayer in library.js, which has the same shape, takes over.
+let Player={onTime(){},onEnd(){},onError(){},load(){},async play(){},pause(){},seek(){},requeue(){},volume(){},length:0};
 
 // Apple Music sign-in. The token comes from token.txt next to the app, handed over by main.rs.
 const Apple={

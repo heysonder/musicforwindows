@@ -43,7 +43,7 @@ const Lib={
     const t=TRACKS[i];if(lib)t.libId=r.id;if(!t.dur&&a.durationInMillis)t.dur=a.durationInMillis/1000;return i},
   tracks(list,al){return list.map(r=>this.track(r,al)).filter(i=>i!=null)},
 
-  // Signed in last time: clear the sample library away at once and wait, showing the song you left off on
+  // Signed in last time: wait for the library, showing the song you left off on
   prepare(){this.boot=true;TRACKS.length=ALBUMS.length=LISTS.length=0;S.queue=[];S.qi=0;S.loaded=null;S.liked=new Set();
     try{const m=JSON.parse(localStorage.getItem('place')||'null');if(m?.songs?.length){S.queue=m.songs.map(x=>this.unpackSong(x)).filter(i=>i!=null);S.qi=Math.min(m.at,S.queue.length-1);S.pos=m.pos||0}}catch(e){console.error('last song',e)}},
   keepPlace(){const a=Math.max(0,S.qi-5);try{localStorage.setItem('place',JSON.stringify({songs:S.queue.slice(a,a+60).map(i=>this.packSong(i)),at:S.qi-a,pos:S.pos}))}catch(e){console.error('could not save your place',e)}},

@@ -1,0 +1,1309 @@
+[
+{
+"id": "a00",
+"title": "Discovery",
+"artist": "Daft Punk",
+"year": "2001",
+"genre": "Dance",
+"rgb": [
+28,
+30,
+30
+],
+"tracks": [
+[
+"One More Time",
+320,
+697195462
+],
+[
+"Aerodynamic",
+212,
+697195570
+],
+[
+"Digital Love",
+301,
+697195633
+],
+[
+"Harder Better Faster Stronger",
+224,
+697195787
+],
+[
+"Crescendolls",
+211,
+697195813
+],
+[
+"Nightvision",
+104,
+697195819
+],
+[
+"Superheroes",
+237,
+697195890
+],
+[
+"High Life",
+201,
+697195929
+],
+[
+"Something About Us",
+232,
+697195941
+],
+[
+"Voyager",
+227,
+697195991
+],
+[
+"Veridis Quo",
+345,
+697196125
+],
+[
+"Short Circuit",
+206,
+697196212
+],
+[
+"Face to Face",
+240,
+697196420
+],
+[
+"Too Long",
+600,
+697196490
+]
+],
+"appleId": 697194953,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a01",
+"title": "CHROMAKOPIA",
+"artist": "Tyler, The Creator",
+"year": "2024",
+"genre": "Hip-Hop/Rap",
+"rgb": [
+128,
+126,
+109
+],
+"tracks": [
+[
+"St. Chroma (feat. Daniel Caesar)",
+197,
+1789446417
+],
+[
+"Rah Tah Tah",
+165,
+1789446418
+],
+[
+"Noid",
+284,
+1789446419
+],
+[
+"Darling, I (feat. Teezo Touchdown)",
+253,
+1789446426
+],
+[
+"Hey Jane",
+240,
+1789446427
+],
+[
+"I Killed You",
+168,
+1789446430
+],
+[
+"Judge Judy",
+269,
+1789446431
+],
+[
+"Sticky (feat. GloRilla, Sexyy Red & Lil Wayne)",
+255,
+1789446432
+],
+[
+"Take Your Mask Off (feat. Daniel Caesar & Latoiya Williams)",
+253,
+1789446433
+],
+[
+"Tomorrow",
+182,
+1789446434
+],
+[
+"Thought I Was Dead (feat. ScHoolboy Q & Santigold)",
+207,
+1789446435
+],
+[
+"Like Him (feat. Lola Young)",
+278,
+1789446436
+],
+[
+"Balloon (feat. Doechii)",
+154,
+1789446437
+],
+[
+"I Hope You Find Your Way Home",
+269,
+1789446438
+]
+],
+"appleId": 1789446415,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/ef/ee/b6efeefa-fc99-37d1-ad21-0d769b2a4958/196872796971.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a02",
+"title": "In Rainbows",
+"artist": "Radiohead",
+"year": "2007",
+"genre": "Alternative",
+"rgb": [
+193,
+115,
+45
+],
+"tracks": [
+[
+"15 Step",
+237,
+1109715066
+],
+[
+"Bodysnatchers",
+242,
+1109715161
+],
+[
+"Nude",
+255,
+1109715165
+],
+[
+"Weird Fishes / Arpeggi",
+318,
+1109715168
+],
+[
+"All I Need",
+228,
+1109715293
+],
+[
+"Faust Arp",
+129,
+1109715308
+],
+[
+"Reckoner",
+290,
+1109715309
+],
+[
+"House of Cards",
+328,
+1109715467
+],
+[
+"Jigsaw Falling Into Place",
+248,
+1109715469
+],
+[
+"Videotape",
+279,
+1109715479
+]
+],
+"appleId": 1109714933,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/dd/50/c7/dd50c790-99ac-d3d0-5ab8-e3891fb8fd52/634904032463.png/{w}x{h}bb.jpg"
+},
+{
+"id": "a03",
+"title": "SOS",
+"artist": "SZA",
+"year": "2022",
+"genre": "R&B/Soul",
+"rgb": [
+30,
+65,
+95
+],
+"tracks": [
+[
+"SOS",
+117,
+1658650487
+],
+[
+"Kill Bill",
+153,
+1658650488
+],
+[
+"Seek & Destroy",
+203,
+1658650490
+],
+[
+"Low",
+181,
+1658650491
+],
+[
+"Love Language",
+183,
+1658650495
+],
+[
+"Blind",
+150,
+1658650496
+],
+[
+"Used (feat. Don Toliver)",
+146,
+1658650497
+],
+[
+"Snooze",
+201,
+1658650499
+],
+[
+"Notice Me",
+160,
+1658650501
+],
+[
+"Gone Girl",
+244,
+1658650502
+],
+[
+"Smoking on my Ex Pack",
+83,
+1658650503
+],
+[
+"Ghost in the Machine (feat. Phoebe Bridgers)",
+218,
+1658650510
+],
+[
+"F2F",
+185,
+1658650511
+],
+[
+"Nobody Gets Me",
+180,
+1658650791
+],
+[
+"Conceited",
+151,
+1658650793
+],
+[
+"Special",
+158,
+1658650795
+],
+[
+"Too Late",
+164,
+1658650796
+],
+[
+"Far",
+180,
+1658650797
+],
+[
+"Shirt",
+181,
+1658650799
+],
+[
+"Open Arms (feat. Travis Scott)",
+239,
+1658650800
+],
+[
+"I Hate U",
+173,
+1658650801
+],
+[
+"Good Days",
+278,
+1658650802
+],
+[
+"Forgiveless (feat. Ol' Dirty Bastard)",
+141,
+1658650804
+]
+],
+"appleId": 1658650093,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/62/93/13/6293132e-20ff-67ab-3d1f-96bb6797a6ba/196589564955.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a04",
+"title": "Depression Cherry",
+"artist": "Beach House",
+"year": "2015",
+"genre": "Alternative",
+"rgb": [
+109,
+14,
+22
+],
+"tracks": [
+[
+"Levitation",
+354,
+997913401
+],
+[
+"Sparks",
+321,
+997913404
+],
+[
+"Space Song",
+320,
+997914096
+],
+[
+"Beyond Love",
+265,
+997914097
+],
+[
+"10:37",
+228,
+997914098
+],
+[
+"PPP",
+368,
+997914100
+],
+[
+"Wildflower",
+219,
+997914101
+],
+[
+"Bluebird",
+235,
+997914102
+],
+[
+"Days of Candy",
+375,
+997914103
+]
+],
+"appleId": 997913392,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/09/e0/d5/09e0d559-0682-f0f0-5e0c-3cd11e3114fd/beachhouse_depressioncherry_2400_300.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a05",
+"title": "GNX",
+"artist": "Kendrick Lamar",
+"year": "2024",
+"genre": "Hip-Hop/Rap",
+"rgb": [
+149,
+150,
+151
+],
+"tracks": [
+[
+"wacced out murals",
+317,
+1781316867
+],
+[
+"squabble up",
+157,
+1781316884
+],
+[
+"luther",
+177,
+1781316886
+],
+[
+"man at the garden",
+233,
+1781316887
+],
+[
+"hey now (feat. Dody6)",
+217,
+1781316888
+],
+[
+"reincarnated",
+275,
+1781316951
+],
+[
+"tv off (feat. Lefty Gunplay)",
+220,
+1781316952
+],
+[
+"dodger blue (feat. Wallie the Sensei, Siete7x & Roddy Ricch)",
+131,
+1781316953
+],
+[
+"peekaboo (feat. AZ Chike)",
+155,
+1781316956
+],
+[
+"heart pt. 6",
+292,
+1781316960
+],
+[
+"gnx (feat. Hitta J3, YoungThreat & Peysoh)",
+193,
+1781316961
+],
+[
+"gloria",
+287,
+1781316963
+]
+],
+"appleId": 1781316864,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/28/14/54281424-eece-0935-299d-fdd2ab403f92/24UM1IM28978.rgb.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a06",
+"title": "HIT ME HARD AND SOFT",
+"artist": "Billie Eilish",
+"year": "2024",
+"genre": "Alternative",
+"rgb": [
+14,
+35,
+55
+],
+"tracks": [
+[
+"SKINNY",
+219,
+1739659137
+],
+[
+"LUNCH",
+179,
+1739659140
+],
+[
+"CHIHIRO",
+303,
+1739659141
+],
+[
+"BIRDS OF A FEATHER",
+210,
+1739659142
+],
+[
+"WILDFLOWER",
+261,
+1739659144
+],
+[
+"THE GREATEST",
+293,
+1739659145
+],
+[
+"L’AMOUR DE MA VIE",
+333,
+1739659149
+],
+[
+"THE DINER",
+186,
+1739659150
+],
+[
+"BITTERSUITE",
+298,
+1739659277
+],
+[
+"BLUE",
+343,
+1739659278
+],
+[
+"HIT ME HARD AND SOFT",
+5,
+1739659279
+]
+],
+"appleId": 1739659134,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a07",
+"title": "Rumours",
+"artist": "Fleetwood Mac",
+"year": "1977",
+"genre": "Rock",
+"rgb": [
+249,
+246,
+228
+],
+"tracks": [
+[
+"Second Hand News",
+176,
+594061855
+],
+[
+"Dreams",
+257,
+594061856
+],
+[
+"Never Going Back Again",
+134,
+594061857
+],
+[
+"Don't Stop",
+193,
+594061858
+],
+[
+"Go Your Own Way",
+223,
+594061859
+],
+[
+"Songbird",
+200,
+594061860
+],
+[
+"The Chain",
+268,
+594061861
+],
+[
+"You Make Loving Fun",
+213,
+594061862
+],
+[
+"I Don't Want to Know",
+196,
+594061863
+],
+[
+"Oh Daddy",
+236,
+594061864
+],
+[
+"Gold Dust Woman",
+295,
+594061865
+]
+],
+"appleId": 594061854,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a08",
+"title": "how i'm feeling now",
+"artist": "Charli xcx",
+"year": "2020",
+"genre": "Pop",
+"rgb": [
+165,
+124,
+117
+],
+"tracks": [
+[
+"pink diamond",
+124,
+1513162102
+],
+[
+"forever",
+243,
+1513162107
+],
+[
+"claws",
+149,
+1513162388
+],
+[
+"7 years",
+195,
+1513162409
+],
+[
+"detonate",
+219,
+1513162584
+],
+[
+"enemy",
+222,
+1513162585
+],
+[
+"i finally understand",
+151,
+1513162591
+],
+[
+"c2.0",
+220,
+1513162592
+],
+[
+"party 4 u",
+296,
+1513162746
+],
+[
+"anthems",
+171,
+1513162749
+],
+[
+"visions",
+229,
+1513162751
+]
+],
+"appleId": 1513162098,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/5c/e9/1a5ce93c-aef4-6667-b7d1-7162203e1c39/190295229993.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a09",
+"title": "Con Todo El Mundo",
+"artist": "Khruangbin",
+"year": "2018",
+"genre": "Indie Rock",
+"rgb": [
+179,
+123,
+96
+],
+"tracks": [
+[
+"Cómo Me Quieres",
+225,
+1299241643
+],
+[
+"Lady and Man",
+258,
+1299241644
+],
+[
+"Maria También",
+190,
+1299241645
+],
+[
+"August 10",
+265,
+1299241646
+],
+[
+"Cómo Te Quiero",
+242,
+1299241647
+],
+[
+"Shades of Man",
+227,
+1299241648
+],
+[
+"Evan Finds the Third Room",
+240,
+1299241649
+],
+[
+"A Hymn",
+190,
+1299241650
+],
+[
+"Rules",
+269,
+1299241651
+],
+[
+"Friday Morning",
+410,
+1299241652
+]
+],
+"appleId": 1299241642,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/17/67/2e/17672e3b-9d01-2d5e-9b43-38f44b40f654/656605145365.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a10",
+"title": "The Divine Feminine",
+"artist": "Mac Miller",
+"year": "2016",
+"genre": "Hip-Hop",
+"rgb": [
+215,
+191,
+188
+],
+"tracks": [
+[
+"Congratulations (feat. Bilal)",
+256,
+1147227639
+],
+[
+"Dang! (feat. Anderson .Paak)",
+305,
+1147227702
+],
+[
+"Stay",
+326,
+1147227703
+],
+[
+"Skin",
+287,
+1147227704
+],
+[
+"Cinderella (feat. Ty Dolla $ign)",
+480,
+1147227707
+],
+[
+"Planet God Damn (feat. Njomza)",
+191,
+1147227708
+],
+[
+"Soulmate",
+272,
+1147227709
+],
+[
+"We (feat. CeeLo Green)",
+319,
+1147227712
+],
+[
+"My Favorite Part (feat. Ariana Grande)",
+216,
+1147227713
+],
+[
+"God Is Fair, Sexy Nasty (feat. Kendrick Lamar)",
+500,
+1147227721
+]
+],
+"appleId": 1147227630,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/1e/5c/ad/1e5cadeb-6f0c-86a0-9e85-6487a848d866/093624917168.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a11",
+"title": "Demon Days",
+"artist": "Gorillaz",
+"year": "2005",
+"genre": "Alternative",
+"rgb": [
+33,
+50,
+60
+],
+"tracks": [
+[
+"Intro",
+63,
+850571364
+],
+[
+"Last Living Souls",
+190,
+850571365
+],
+[
+"Kids with Guns",
+225,
+850571367
+],
+[
+"O Green World",
+271,
+850571368
+],
+[
+"Dirty Harry (feat. Bootie Brown)",
+223,
+850571369
+],
+[
+"Feel Good Inc. (feat. David Jolicoeur, Kelvin Mercer & Vincent Mason)",
+221,
+850571371
+],
+[
+"El Mañana",
+230,
+850571377
+],
+[
+"Every Planet We Reach Is Dead",
+293,
+850571381
+],
+[
+"November Has Come",
+161,
+850571382
+],
+[
+"All Alone (feat. Martina Topley-Bird & Roots Manuva)",
+210,
+850571385
+],
+[
+"White Light",
+128,
+850571386
+],
+[
+"DARE (feat. Shaun Ryder & Roses Gabor)",
+244,
+850571388
+],
+[
+"Fire Coming out of the Monkey's Head",
+196,
+850571390
+],
+[
+"Don't Get Lost in Heaven",
+120,
+850571391
+],
+[
+"Demon Days",
+268,
+850571392
+]
+],
+"appleId": 850571319,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1c/0f/81/1c0f818a-e458-dd84-6f1b-ccbdf5fe14d6/825646291045.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a12",
+"title": "Melodrama",
+"artist": "Lorde",
+"year": "2017",
+"genre": "Alternative",
+"rgb": [
+20,
+105,
+189
+],
+"tracks": [
+[
+"Green Light",
+234,
+1428766615
+],
+[
+"Sober",
+197,
+1428767784
+],
+[
+"Homemade Dynamite",
+189,
+1428767871
+],
+[
+"The Louvre",
+271,
+1428767878
+],
+[
+"Liability",
+171,
+1428768251
+],
+[
+"Hard Feelings/Loveless",
+367,
+1428768261
+],
+[
+"Sober II (Melodrama)",
+178,
+1428768272
+],
+[
+"Writer In the Dark",
+216,
+1428768894
+],
+[
+"Supercut",
+277,
+1428769110
+],
+[
+"Liability (Reprise)",
+136,
+1428769163
+],
+[
+"Perfect Places",
+221,
+1428769170
+]
+],
+"appleId": 1428764777,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/11/b1/5811b172-e180-25a6-69e6-4385fbbfb5dc/17UM1IM02207.rgb.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a13",
+"title": "Gemini Rights",
+"artist": "Steve Lacy",
+"year": "2022",
+"genre": "R&B/Soul",
+"rgb": [
+13,
+106,
+172
+],
+"tracks": [
+[
+"Static",
+156,
+6788150540
+],
+[
+"Helmet",
+201,
+6788150541
+],
+[
+"Mercury",
+295,
+6788150542
+],
+[
+"Buttons",
+184,
+6788150543
+],
+[
+"Bad Habit",
+232,
+6788150545
+],
+[
+"2Gether (Enterlude)",
+50,
+6788150546
+],
+[
+"Cody Freestyle",
+240,
+6788150547
+],
+[
+"Amber",
+173,
+6788150548
+],
+[
+"Sunshine (feat. Fousheé)",
+293,
+6788150551
+],
+[
+"Give You the World",
+273,
+6788150552
+]
+],
+"appleId": 6788150539,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/cf/77/41cf7744-535f-3679-0ca6-c1b8d3f98c8f/196874557266.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a14",
+"title": "Oracular Spectacular",
+"artist": "MGMT",
+"year": "2007",
+"genre": "Alternative",
+"rgb": [
+117,
+31,
+39
+],
+"tracks": [
+[
+"Time to Pretend",
+262,
+273519673
+],
+[
+"Weekend Wars",
+250,
+273519675
+],
+[
+"The Youth",
+228,
+273519676
+],
+[
+"Electric Feel",
+229,
+273519677
+],
+[
+"Kids",
+302,
+273519682
+],
+[
+"4th Dimensional Transition",
+238,
+273519684
+],
+[
+"Pieces of What",
+163,
+273519685
+],
+[
+"Of Moons, Birds & Monsters",
+286,
+273519691
+],
+[
+"The Handshake",
+219,
+273519692
+],
+[
+"Future Reflections",
+240,
+273519701
+]
+],
+"appleId": 273519664,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e5/06/cc/e506ccd5-56ec-3d4c-69f7-14900bea74f0/mzi.bbgsikee.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a15",
+"title": "Lonerism",
+"artist": "Tame Impala",
+"year": "2012",
+"genre": "Rock",
+"rgb": [
+225,
+195,
+154
+],
+"tracks": [
+[
+"Be Above It",
+201,
+1440825823
+],
+[
+"Endors Toi",
+186,
+1440825842
+],
+[
+"Apocalypse Dreams",
+356,
+1440825849
+],
+[
+"Mind Mischief",
+271,
+1440826065
+],
+[
+"Music To Walk Home By",
+312,
+1440826070
+],
+[
+"Why Won't They Talk To Me?",
+286,
+1440826081
+],
+[
+"Feels Like We Only Go Backwards",
+192,
+1440826088
+],
+[
+"Keep On Lying",
+353,
+1440826308
+],
+[
+"Elephant",
+211,
+1440826312
+],
+[
+"Led Zeppelin",
+188,
+1440826322
+],
+[
+"She Just Won't Believe Me",
+57,
+1440826329
+],
+[
+"Nothing That Has Happened So Far Has Been Anything We Could Control",
+359,
+1440826492
+],
+[
+"Sun's Coming Up",
+320,
+1440826503
+]
+],
+"appleId": 1440825369,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b7/40/9b/b7409bc6-24fa-b956-5613-4be8dc62be06/12UMGIM64219.rgb.jpg/{w}x{h}bb.jpg"
+},
+{
+"id": "a16",
+"title": "Random Access Memories",
+"artist": "Daft Punk",
+"year": "2013",
+"genre": "Pop",
+"rgb": [
+38,
+40,
+41
+],
+"tracks": [
+[
+"Give Life Back to Music",
+274,
+617154353
+],
+[
+"The Game of Love",
+322,
+617154354
+],
+[
+"Giorgio by Moroder",
+544,
+617154360
+],
+[
+"Within",
+228,
+617154361
+],
+[
+"Instant Crush",
+337,
+617154362
+],
+[
+"Lose Yourself to Dance",
+353,
+617154363
+],
+[
+"Touch",
+498,
+617154364
+],
+[
+"Get Lucky",
+369,
+617154366
+],
+[
+"Beyond",
+290,
+617154367
+],
+[
+"Motherboard",
+341,
+617154368
+],
+[
+"Fragments of Time",
+279,
+617154569
+],
+[
+"Doin' it Right",
+251,
+617154645
+],
+[
+"Contact",
+381,
+617154647
+]
+],
+"appleId": 617154241,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/{w}x{h}bb.jpg"
+}
+]

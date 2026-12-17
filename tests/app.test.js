@@ -5,7 +5,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=u.startsWith('
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1200,height:780}});const p=await c.newPage();p.setDefaultTimeout(8000);
 p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log('CON',m.text().slice(0,200)));
 await p.addInitScript(t=>{window.DEV_TOKEN=t;window.MARBLE='/private/';window.__OPEN=[];window.open=u=>{window.__OPEN.push(u);return null}},token);
-const alb=fs.readFileSync(UI+'/data.js','utf8').replace('window.ALBUMS=','window.__ALB=');
+const alb='window.__ALB='+fs.readFileSync(path.join(__dirname,'sample-albums.json'),'utf8')+';';
 await p.route('**/musickit.js',r=>r.fulfill({contentType:'text/javascript',body:alb+fs.readFileSync(path.join(__dirname,'fakekit.js'),'utf8')}));
 console.log('shots',OUT);const s=async n=>{await p.waitForTimeout(700);await p.screenshot({path:path.join(OUT,n+'.png')})},ev=(f,a)=>p.evaluate(f,a),w=m=>p.waitForTimeout(m);let bad=0;const ok=(n,v,x='')=>{if(!v)bad++;console.log(v?'ok  ':'BAD ',n,x)};
 await p.goto('http://localhost:4398');for(let i=0;i<2;i++)await p.click('[data-act=snext]');await p.click('[data-act=signin]');await w(600);

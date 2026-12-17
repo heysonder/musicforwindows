@@ -1,13 +1,9 @@
 'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TRACKS=[];
+const TRACKS=[],ALBUMS=[];
 const by=t=>t.artist||t.al.artist;
-ALBUMS.forEach((a,ai)=>{a.ix=ai;a.ids=a.tracks.map(([title,dur,appleId,preview],n)=>TRACKS.push({i:TRACKS.length,title,dur,appleId,preview,n:n+1,al:a})-1)});
-const pick=(...p)=>p.map(([a,n])=>ALBUMS[a]&&ALBUMS[a].ids[n]).filter(x=>x!=null);
-const LISTS=[
-  {name:'Late drive',icon:'moon',ids:pick([16,7],[0,3],[15,2],[2,3],[12,0],[11,4],[4,1],[9,2],[6,3])},
-  {name:'Gym',icon:'gym',ids:pick([5,1],[1,3],[0,0],[8,0],[11,5],[5,6],[14,3],[3,2])},
-  {name:'Sunday cleaning',icon:'sun',ids:pick([7,1],[14,0],[13,1],[16,1],[7,4],[9,1],[10,2],[0,1],[13,4],[2,6])}];
+// playlists in the library you're using
+const LISTS=[];
 const ACC={Pink:['#d4246b','#ff6a9c'],Blue:['#0a64c8','#62b1ff'],Violet:['#6a45d8','#b39bff'],Green:['#0b7a55','#4fd6a2']};
 const S={setup:0,autoplay:true,fade:false,match:true,tray:true,posAt:0,tabS:'look',cine:false,cineLyrics:false,sync:false,plMode:'apple',icons:{},n:120,signed:false,auth:'',authMsg:'',style:'clean',pxArt:true,rpc:false,dir:'sidebar',theme:'dark',acc:'Pink',view:{t:'albums'},back:[],q:'',open:null,queue:[],qi:0,pos:0,playing:false,panel:null,tab:'queue',lib:null,plist:null,adding:false,addq:'',mini:false,shuffle:false,repeat:false,vol:70,liked:new Set()};
 const KEEP=['style','pxArt','rpc','dir','theme','acc','vol','shuffle','repeat','signed','setup','plMode','icons','sync','autoplay','fade','match','cineLyrics','tray'];
@@ -16,10 +12,7 @@ KEEP.forEach(k=>{if(saved[k]!==undefined)S[k]=saved[k]});
 if(!['sidebar','covers','compact'].includes(S.dir))S.dir='sidebar';
 if(!['clean','pixel',...(MARBLE?['marble']:[])].includes(S.style))S.style='clean';
 if(!ACC[S.acc])S.acc='Pink';
-if(Array.isArray(saved.lists))LISTS.splice(0,LISTS.length,...saved.lists.map(l=>({...l,ids:l.ids.filter(i=>TRACKS[i])})));
-(saved.liked||[]).forEach(i=>S.liked.add(i));
-// the sample library's playlists and the signed-in ones are kept apart
-const save=()=>Store.save({...Store.load(),...Object.fromEntries(KEEP.map(k=>[k,S[k]])),...(Lib.on?Lib.saved():Lib.boot?{}:{lists:LISTS,liked:[...S.liked]})});
+const save=()=>Store.save({...Store.load(),...Object.fromEntries(KEEP.map(k=>[k,S[k]])),...(Lib.on?Lib.saved():{})});
 
 const CAP={min:'<path d="M2 12h20"/>',max:'<rect x="3" y="3" width="18" height="18" rx="2"/>',x:'<path d="M3 3l18 18M21 3L3 21"/>'};
 // Next and previous are three arrows, one of them waiting at size zero, so skipping can pass them along like a conveyor
@@ -38,11 +31,12 @@ const time=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const cover=(a,z=20)=>artUrl(a.art,S.style==='pixel'&&S.pxArt?z:z>20?600:120);
 const sharp=(a,z)=>artUrl(a.art,z);
 const cur=()=>TRACKS[S.queue[S.qi]]||NONE;
-const libAlbums=()=>Lib.on||Lib.boot?Lib.albums.map(i=>ALBUMS[i]):ALBUMS;
+const libAlbums=()=>Lib.albums.map(i=>ALBUMS[i]);
 const favs=()=>[...S.liked].reverse();
-const libSongs=()=>Lib.on||Lib.boot?Lib.songs:TRACKS.map(t=>t.i);
-// how long the thing that's playing is: the song, or a preview in the sample library
-const len=()=>Lib.on||Lib.boot?cur().dur:S.loaded===cur().i?Player.length:30;
+const libSongs=()=>Lib.songs;
+// not signed in, and not about to be
+const out=()=>!Lib.on&&!Lib.boot;
+const len=()=>cur().dur;
 // Cover color, darkened until white text is readable on it.
 const tint=([r,g,b]=[84,88,98])=>{const k=Math.min(1,78/(.3*r+.59*g+.11*b));return `rgb(${[r,g,b].map(v=>Math.round(v*k))})`};
 const ib=(act,icon,label,on,v='')=>`<button class="ib" data-act="${act}" data-v="${v}" aria-label="${label}" title="${label}"${on==null?'':` aria-pressed="${!!on}"`}>${ic(icon)}</button>`;
@@ -61,8 +55,7 @@ const row=(id,src,kind,n)=>{const t=TRACKS[id],on=id===S.queue[S.qi]&&src!=='que
   if(kind==='wide')return `<button ${a}>${num}<span class="ttl cut">${esc(t.title)}</span><span class="dim cut">${esc(by(t))}</span><span class="dim cut al">${esc(t.al.title)}</span><span class="t num">${t.dur?time(t.dur):''}</span></button>`;
   return `<button ${a}>${num}<span class="ttl cut">${esc(t.title)}</span><span class="t num">${t.dur?time(t.dur):''}</span></button>`};
 const idsOf=src=>{const [k,v]=src.split(':');return(k==='a'?ALBUMS[v].ids:k==='p'?LISTS[v].ids:k==='q'?hits().songs:k==='f'?favs():libSongs())||[]};
-const hits=()=>{if(Lib.boot)return{busy:true,albums:[],songs:[]};if(Lib.on)return Lib.find(S.q);const q=S.q.trim().toLowerCase(),has=s=>s.toLowerCase().includes(q);
-  return {albums:ALBUMS.filter(a=>has(a.title)||has(a.artist)),songs:TRACKS.filter(t=>has(t.title)||has(by(t))).map(t=>t.i).slice(0,40)}};
+const hits=()=>{if(Lib.boot)return{busy:true,albums:[],songs:[]};return Lib.on?Lib.find(S.q):{albums:[],songs:[]}};
 const acts=(src,more='')=>`<div class="acts"><button class="btn pri" data-act="playall" data-v="${src}">${ic('play')}Play</button><button class="btn" data-act="shufall" data-v="${src}">${ic('shuffle')}Shuffle</button>${more}</div>`;
 const keepBtn=a=>!Lib.on||!a.catId?'':!Lib.albums.includes(a.ix)?`<button class="btn" data-act="keepalbum" data-v="${a.ix}">${ic('plus')}Add to library</button>`:Lib.local?`<button class="btn" data-act="dropalbum" data-v="${a.ix}">Remove from library</button>`:'';
 // grey shapes where things are about to be
@@ -113,7 +106,7 @@ const david=()=>`<div class="david${S.playing?' nod':''}">${band('M400 250C420 9
 // Songs to add: one from each album until you search.
 const addList=l=>{const p=LISTS[l],q=S.addq.trim().toLowerCase(),free=t=>!p.ids.includes(t.i);
   const got=Lib.on&&q?Lib.find(S.addq):null;if(got&&got.busy&&!got.was)return loading;
-  const found=got?got.songs.map(i=>TRACKS[i]).filter(free).slice(0,20):Lib.on?Lib.songs.filter((_,k)=>k%Math.max(1,Math.floor(Lib.songs.length/12))===0).map(i=>TRACKS[i]).filter(free).slice(0,8):q?TRACKS.filter(t=>free(t)&&(t.title+' '+by(t)+' '+t.al.title).toLowerCase().includes(q)).slice(0,20):ALBUMS.map((_,k)=>{const a=ALBUMS[(k*5+l*3)%ALBUMS.length];return TRACKS[a.ids[(k+1)%a.ids.length]]}).filter(free).slice(0,8);
+  const found=got?got.songs.map(i=>TRACKS[i]).filter(free).slice(0,20):Lib.on?Lib.songs.filter((_,k)=>k%Math.max(1,Math.floor(Lib.songs.length/12))===0).map(i=>TRACKS[i]).filter(free).slice(0,8):[];
   if(!q&&!found.length)return '<p class="wait">Search above to find songs.</p>';
   return found.length?found.map(t=>`<button class="row art add" data-act="addto" data-v="${l}|${t.i}" aria-label="Add ${esc(t.title)} by ${esc(by(t))}"><img src="${cover(t.al)}" alt=""><span><span class="cut" style="display:block">${esc(t.title)}</span><span class="dim cut" style="display:block">${esc(by(t))}</span></span><span class="plus">${ic('plus')}</span></button>`).join(''):empty('Nothing found','Check the spelling, or try an artist name.')};
 const addBox=l=>`<section class="addbox" data-l="${l}"><h2>Add songs</h2><label class="find">${ic('search')}<input id="addq" type="search" placeholder="Find a song or artist" aria-label="Find songs to add" value="${esc(S.addq)}" autocomplete="off"></label><div id="addl" class="addl">${addList(l)}</div></section>`;
@@ -122,8 +115,12 @@ const addBox=l=>`<section class="addbox" data-l="${l}"><h2>Add songs</h2><label 
 const placeName=b=>b.q&&b.q.trim()?'Results':b.view.t==='album'?ALBUMS[b.view.id]?.title:b.view.t==='list'?LISTS[b.view.id]?.name:{albums:'Albums',songs:'Songs',favs:'Favorites',settings:'Settings'}[b.view.t];
 const backLink=()=>{const b=S.back.at(-1),n=b&&placeName(b);return n?`<button class="backlink" data-act="back" data-v="">${ic('back')}<span class="cut">${esc(n)}</span></button>`:''};
 const noFavs=()=>empty('No favorites yet','Click the heart while a song plays, or right-click any song.');
+// what every page shows until you sign in
+const welcome=()=>Apple.token?empty('Sign in to Apple Music',`Your library, playlists and full songs show up here.${S.authMsg?`<br><span class="bad" role="alert">${esc(S.authMsg)}</span>`:''}<br><button class="btn pri" style="margin-top:16px" data-act="signin" data-v=""${S.auth==='busy'?' disabled':''}>${S.auth==='busy'?'Waiting for Apple\u2026':'Sign in'}</button>`,'apollo')
+  :empty('This copy isn\u2019t set up yet','It needs an Apple Music developer token. The README on GitHub explains how to add one.');
 function main(){
   const v=S.view;
+  if(out()&&v.t!=='settings')return welcome();
   if(S.q.trim()){const h=hits();
     if(h.busy&&!h.was)return `${backLink()}<h1>Results</h1>`+waiting(`<div class="grid">${ghost('alb',5)}</div><div style="height:24px"></div>${ghost('row',6)}`,'Searching');if(h.err)return empty('Search didn\u2019t work','Check your internet, then try again.');
     if(!h.albums.length&&!h.songs.length)return empty('Nothing found',`Check the spelling of “${esc(S.q)}”, or try an artist name.`);
@@ -186,6 +183,7 @@ function player(){const t=cur();
 
 function compactMain(){
   if(S.tab==='settings')return settings();
+  if(out())return welcome();
   if(S.tab==='queue')return `<div style="height:8px"></div>`+queue();
   if(S.tab==='lyrics')return lyrics();
   if(S.plist==='favs'){if(Lib.on)Lib.favorites();return `<div class="sub">${ib('libback','back','Back to library')}<span class="cut">Favorites</span></div>${favs().length?rows(favs().slice(0,S.n),'f:','art'):Lib.on&&Lib.looking?loading:noFavs()}`}
@@ -212,8 +210,8 @@ function shell(){fit();
 
 function nav(){const v=S.view,c=(t,id)=>!S.q.trim()&&v.t===t&&(id==null||v.id===id)?' aria-current="page"':'';
   const b=(t,icon,name,id)=>`<button class="nav" data-act="go" data-v="${t}${id==null?'':':'+id}"${c(t,id)} title="${name}">${(t==='list'?pic:ic)(icon)}<span class="cut">${name}</span></button>`;
-  if(S.dir==='sidebar')$('#navs').innerHTML=b('albums','albums','Albums')+b('songs','songs','Songs')+b('favs','heartf','Favorites')+`<div class="ph"><h2>Playlists</h2>${ib('newlist','plus','New playlist')}</div>`+`<div class="pls">${LISTS.map((p,i)=>b('list',p.icon,esc(p.name),i)).join('')}</div>`+`<div class="gap">${S.style==='marble'?david():''}</div>`+b('settings','gear',S.update?'Update ready':'Settings');
-  else if(S.dir==='covers')$('#side').innerHTML=`<button class="tab" data-act="go" data-v="albums"${c('albums')}>Albums</button><button class="tab" data-act="go" data-v="songs"${c('songs')}>Songs</button><button class="tab" data-act="go" data-v="favs"${c('favs')}>Favorites</button><button class="tab" data-act="lists" data-v="" aria-haspopup="menu"${c('list')}>Playlists${ic('down')}</button>`;
+  if(S.dir==='sidebar')$('#navs').innerHTML=b('albums','albums','Albums')+b('songs','songs','Songs')+b('favs','heartf','Favorites')+(out()?'':`<div class="ph"><h2>Playlists</h2>${ib('newlist','plus','New playlist')}</div>`)+`<div class="pls">${LISTS.map((p,i)=>b('list',p.icon,esc(p.name),i)).join('')}</div>`+`<div class="gap">${S.style==='marble'?david():''}</div>`+b('settings','gear',S.update?'Update ready':'Settings');
+  else if(S.dir==='covers')$('#side').innerHTML=`<button class="tab" data-act="go" data-v="albums"${c('albums')}>Albums</button><button class="tab" data-act="go" data-v="songs"${c('songs')}>Songs</button><button class="tab" data-act="go" data-v="favs"${c('favs')}>Favorites</button>${out()?'':`<button class="tab" data-act="lists" data-v="" aria-haspopup="menu"${c('list')}>Playlists${ic('down')}</button>`}`;
   else $('#side').innerHTML=[['queue','Up next'],['lyrics','Lyrics'],['library','Library']].map(([k,n])=>`<button data-act="tab" data-v="${k}" aria-pressed="${S.tab===k}">${n}</button>`).join('')}
 
 // Only touch the page when something actually changed, so animations never start over for nothing
@@ -368,7 +366,6 @@ const wire=()=>{
   Player.onError=()=>{Wait.set(false);S.playing=false;announce();draw();toast(navigator.onLine?'This song won\u2019t play. Try another one.':'You\u2019re offline. Connect to play music.')};
   Player.onChange=()=>{announce();draw()};
   Player.volume(S.vol)};
-Player.audio.addEventListener('loadedmetadata',()=>{if(!Lib.on)draw()});
 // the back button on a mouse, and Alt+Left
 document.addEventListener('mouseup',e=>{if(e.button===3&&S.setup==null){e.preventDefault();goBack()}});
 document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='ArrowLeft'&&S.setup==null){e.preventDefault();goBack()}});
@@ -379,7 +376,6 @@ document.addEventListener('wheel',e=>{const v=e.target.closest('.vol')&&$('#vol'
 document.addEventListener('scroll',e=>{const m=e.target;if(m.id==='main'&&m.scrollHeight-m.scrollTop-m.clientHeight<1200&&S.n<Math.max(libSongs().length,S.liked.size,LISTS[S.view.id]?.ids?.length||0)){S.n+=120;draw()}},true);
 if('mediaSession'in navigator)for(const[k,f]of[['play',()=>S.playing||toggle()],['pause',()=>S.playing&&toggle()],['nexttrack',()=>step(1)],['previoustrack',()=>step(-1)]])navigator.mediaSession.setActionHandler(k,()=>{f();draw()});
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});
-S.queue=[...(LISTS.find(l=>l.ids.length)||{ids:TRACKS.map(t=>t.i)}).ids];S.pos=0;
 wire();
 // what the tray icon's menu calls
 const fromTray=k=>{k==='play'?toggle():step(k==='next'?1:-1);draw()};
