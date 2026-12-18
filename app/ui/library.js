@@ -51,7 +51,7 @@ const Lib={
   keepPlace(){const a=Math.max(0,S.qi-5);try{localStorage.setItem('place',JSON.stringify({songs:S.queue.slice(a,a+60).map(i=>this.packSong(i)),at:S.qi-a,pos:S.pos}))}catch(e){console.error('could not save your place',e)}},
   async start(){if(this.on)return;const back=this.boot,go=back&&S.playing;this.boot=false;
     if(!back){Player.pause();TRACKS.length=ALBUMS.length=LISTS.length=0;S.queue=[];S.qi=0;S.pos=0;S.loaded=null;S.liked=new Set()}S.playing=false;S.panel=null;if(S.tab==='lyrics')S.tab='queue';
-    if(['album','list'].includes(S.view.t))S.view={t:'albums'};S.back=[];S.open=S.lib=S.plist=null;
+    if(['album','list','artist'].includes(S.view.t))S.view={t:'albums'};S.back=[];S.open=S.lib=S.plist=null;
     this.on=true;Player=ApplePlayer;Player.attach(Apple.kit);wire();
     const s=Store.load(),m=s.mineLib||{};this.mine.albums=(m.albums||[]).map(a=>this.unpackAlbum(a));this.mine.songs=(m.songs||[]).map(x=>this.unpackSong(x));this.mine.liked=new Set((s.mineLiked||[]).map(x=>this.unpackSong(x)));this.apple.liked=new Set();
     this.use();if(go)toggle(),draw()},
@@ -80,6 +80,18 @@ const Lib={
       const rank=t=>top.findIndex(x=>x.id===t.catId||x.name===plain(t.title));
       al.hot=new Set(al.ids.map(i=>[i,rank(TRACKS[i])]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]));draw()}catch(e){console.error('popular songs',e)}},
   tops:new Map(),
+  // Artist pages. The artist comes from Apple's own link on the song, or the closest name when the song has none.
+  artists:new Map(),artistOf:new Map(),
+  async artistFor(t){const name=by(t).split(/,| & | feat\.? /i)[0].trim(),key=t.catId||name.toLowerCase();let id=this.artistOf.get(key);
+    if(!id&&t.catId)id=(await this.api(`/v1/catalog/${this.store}/songs/${t.catId}/artists`).catch(()=>null))?.data?.[0]?.id;
+    if(!id)id=(await this.api(`/v1/catalog/${this.store}/search`,{term:name,types:'artists',limit:1})).results?.artists?.data?.[0]?.id;
+    if(!id)throw new Error('no artist');this.artistOf.set(key,id);
+    if(!this.artists.has(id))this.artists.set(id,{id,name,art:'',songs:null,albums:[],singles:[]});return this.artists.get(id)},
+  async artist(a){if(a.busy||a.songs||a.err)return;a.busy=true;
+    try{const r=(await this.api(`/v1/catalog/${this.store}/artists/${a.id}`,{views:'top-songs,full-albums,singles'})).data[0],v=k=>r.views?.[k]?.data||[];
+      a.name=r.attributes.name;a.art=r.attributes.artwork?.url||'';a.genre=r.attributes.genreNames?.[0]||'';a.albums=v('full-albums').map(x=>this.album(x));a.singles=v('singles').map(x=>this.album(x)).filter(x=>!a.albums.includes(x));a.songs=this.tracks(v('top-songs'));S.arrive=true}
+    catch(e){console.error('artist',e);a.err=true;setTimeout(()=>{a.err=false},4000)}
+    a.busy=false;draw()},
   async findAlbum(t){const al=t.al;if(al.libId||al.catId||al.ids)return;
     const r=await this.api(t.catId?`/v1/catalog/${this.store}/songs/${t.catId}/albums`:`/v1/me/library/songs/${t.libId}/albums`);const f=r.data[0];
     if(f.type==='library-albums')al.libId=f.id;else al.catId=f.id;al.artist=f.attributes?.artistName||al.artist;al.year=(f.attributes?.releaseDate||'').slice(0,4)},

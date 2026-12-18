@@ -18,6 +18,7 @@
 [data-style=pixel][data-theme=light] .win,[data-style=pixel][data-theme=light] .sidebar .pl{--e:#4b5260}
 [data-style=pixel] .btn,[data-style=pixel] .play{--e:#0e0f12;box-shadow:0 -2px var(--e),0 2px var(--e),-2px 0 var(--e),2px 0 var(--e),inset 2px 2px var(--hi),inset -2px -2px var(--lo)}
 [data-style=pixel] .btn{height:36px;margin:2px;padding:0 14px 0 10px}
+[data-style=pixel] .btn:active{transform:none}[data-style=pixel] .hero.artist img{border-radius:0;image-rendering:pixelated}[data-style=pixel] .sec{font-size:30px;font-weight:400;line-height:1}
 [data-style=pixel] .btn:active,[data-style=pixel] .play:active{box-shadow:0 -2px var(--e),0 2px var(--e),-2px 0 var(--e),2px 0 var(--e),inset 2px 2px var(--lo)}
 [data-style=pixel] .find{border:0;margin-left:2px;margin-right:2px;box-shadow:0 -2px var(--track),0 2px var(--track),-2px 0 var(--track),2px 0 var(--track)}
 [data-style=pixel] .find:focus-within{box-shadow:0 -2px var(--accent),0 2px var(--accent),-2px 0 var(--accent),2px 0 var(--accent)}

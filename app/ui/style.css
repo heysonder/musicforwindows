@@ -71,7 +71,9 @@ h1{font:600 28px/1.15 "Segoe UI Variable Display","Segoe UI",system-ui,sans-seri
 
 .btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:5px;background:var(--sel);font-weight:600}
 .btn svg{width:16px;height:16px}.btn.pri{background:var(--accent);color:var(--on)}
-.btn:hover{filter:brightness(1.1)}
+.btn:hover{filter:brightness(1.1)}.btn{transition:transform .12s var(--ease)}.btn:active{transform:scale(.96)}.btn svg{transform-origin:50% 50%}
+.hero.artist{align-items:center}.hero.artist img,.noface{width:168px;height:168px;border-radius:50%;object-fit:cover;flex:none}.noface{background:var(--sel)}
+.sec{font-size:19px;font-weight:600;margin:30px 0 12px}.sec:first-of-type{margin-top:0}.tt.ar{font-weight:inherit;margin:0}
 .acts{display:flex;gap:8px;margin-top:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 20px}
 .alb img{width:100%;aspect-ratio:1;border-radius:4px;margin-bottom:8px}

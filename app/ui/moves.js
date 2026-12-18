@@ -23,6 +23,12 @@ const Moves={
         const bits=d<0||late>.9?'':sparks.map(([x,y])=>`<rect x="${Math.round(5.5+x*(5+d))}" y="${Math.round(5+y*(4.5+d))}" width="1" height="1" fill="${d%2?'#fff3c4':'currentColor'}"/>`).join('');put(e,drawPixels(art.map(r=>r.join('')))+bits);e.style.transform=late>0&&late<.45?'translateY(-2px)':'';return}
       const y=224-fill*200,pop=late>0?1+.34*Math.sin(Math.min(1,late*1.5)*Math.PI)*(1-late*.4):1;
       put(e,`${ICONS.heart}<svg y="${y.toFixed(0)}" width="256" height="256" viewBox="0 ${y.toFixed(0)} 256 256" style="width:256px;height:256px;overflow:hidden">${ICONS.heartf}</svg>${late>0?sparks.map(([x,y])=>`<circle cx="${(128+x*(96+late*70)).toFixed(0)}" cy="${(124+y*(92+late*60)).toFixed(0)}" r="${(13*(1-late)).toFixed(1)}"/>`).join(''):''}`);e.style.transform=`scale(${pop.toFixed(3)})`})},
+  // the buttons above an album or playlist: play darts forward, shuffle's arrows cross over, plus spins, the heart beats
+  btn(act){const sel=`.btn[data-act="${act}"] svg`,px=S.style==='pixel',step=v=>px?Math.round(v/2)*2:+v.toFixed(2),rest=(e,p)=>p>=1&&(e.style.transform='',true);
+    if(act==='playall')this.run('btn',sel,420,(e,p)=>{if(rest(e,p))return;const k=p<.35?p/.35:1-(p-.35)/.65,back=Math.sin(Math.min(1,p*1.6)*Math.PI);e.style.transform=`translateX(${step(Math.sin(k*Math.PI/2)*6-back*1.5)}px)${px?'':` scale(${(1+.12*Math.sin(p*Math.PI)).toFixed(3)})`}`});
+    else if(act==='shufall')this.run('btn',sel,520,(e,p)=>{if(rest(e,p))return;const c=Math.cos(p*Math.PI*2);e.style.transform=px?`scaleY(${Math.floor(p*4)%2?-1:1})`:`scaleY(${c.toFixed(3)}) rotate(${(Math.sin(p*Math.PI)*-8).toFixed(1)}deg)`});
+    else if(act==='favbring')this.run('btn',sel,560,(e,p)=>{if(rest(e,p))return;const b=Math.max(0,Math.sin(p*Math.PI*4))*(p<.5?.3:.16);e.style.transform=`scale(${px?(b>.1?1.25:1):(1+b).toFixed(3)})`});
+    else this.run('btn',sel,460,(e,p)=>{if(rest(e,p))return;const g=1-(1-p)**3;e.style.transform=px?`scale(${Math.floor(p*4)%2?1:1.25})`:`rotate(${(g*180).toFixed(1)}deg) scale(${(1+.2*Math.sin(p*Math.PI)).toFixed(3)})`})},
   // sidebar and tab icons answer a click
   nav(what){const sel=`.nav[data-v="${what}"]>svg`,px=S.style==='pixel',done=(e,p)=>p>=1&&(e.style.transform='',true);
     if(what==='albums')this.run('nav',sel,620,(e,p)=>{if(px){put(e,p>=1?PIXELS.albums[1]:RECORD[Math.floor(p*8)%4]);return}if(!done(e,p))e.style.transform=`rotate(${((1-(1-p)**3)*360).toFixed(1)}deg)`});

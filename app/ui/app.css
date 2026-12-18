@@ -120,6 +120,7 @@ body{user-select:none}input{user-select:text}
 .lyr.timed:not(.words) button i{transition:color .2s}.lyr.timed:not(.words) button.on i{color:var(--text)}
 .lyr.timed.words button.on i{background:linear-gradient(90deg,var(--text) calc(var(--f,0%)*1.2 - 20%),color-mix(in srgb,var(--text) 36%,transparent) calc(var(--f,0%)*1.2));-webkit-background-clip:text;background-clip:text;color:transparent}.lyr.timed button:hover:not(.on) i{color:color-mix(in srgb,currentColor 70%,transparent)}
 .lyr.timed .echo{font-size:.68em;font-weight:600;padding:0 0 8px;margin-top:-4px;--text:var(--dim)}.lyr.timed .echo:not(.on) i{color:color-mix(in srgb,var(--dim) 45%,transparent)}
+.lyr.timed button i.rest{display:inline-flex;vertical-align:middle;background:none}.lyr.timed button.on i.rest{color:var(--text)}.lyr .rest svg{width:1em;height:1em}
 .lyr small{font-size:.74em;color:var(--dim);font-weight:500}
 
 .nav>svg,[data-act=like] svg{transform-origin:50% 50%;will-change:transform}

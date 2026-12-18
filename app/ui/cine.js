@@ -4,7 +4,7 @@ const Cine={
   timer:0,city:null,
   html(){const t=cur(),s=S.style,l=S.cineLyrics&&t!==NONE,art=`<img class="cart pa" decoding="sync" src="${esc(s==='pixel'?cover(t.al,42):sharp(t.al,1000))}" alt="">`;
     const scene=s==='pixel'?'<canvas id="city" width="240" height="135" aria-hidden="true"></canvas>':s==='marble'?`<div class="cstone" aria-hidden="true"></div><div class="cglow" aria-hidden="true"></div>${l?'':`<div class="cdavid">${david()}</div>`}`:`<div class="cwash" aria-hidden="true"><img src="${esc(sharp(t.al,80))}" alt=""><img src="${esc(sharp(t.al,80))}" alt=""></div>`;
-    return `${scene}<div class="cbody${l?' two':''}"><div class="cmain">${art}<div class="cname"><button class="tt cut" data-act="malbum" data-v="${t.i}">${esc(t.title)}</button><p class="cut">${esc(by(t))}</p></div></div>${l?`<div class="clyr panel">${lyrics()}</div>`:''}</div>
+    return `${scene}<div class="cbody${l?' two':''}"><div class="cmain">${art}<div class="cname"><button class="tt cut" data-act="malbum" data-v="${t.i}">${esc(t.title)}</button><p class="cut">${t===NONE||!Lib.on?esc(by(t)):`<button class="tt ar" data-act="martist" data-v="${t.i}">${esc(by(t))}</button>`}</p></div></div>${l?`<div class="clyr panel">${lyrics()}</div>`:''}</div>
       <div class="chud"><span id="cel" class="num"></span>${range('cseek',0,len(),'Position in song','seekbar')}<span class="num">${len()?time(len()):''}</span><div class="cbtn"><div>${ib('cinelyrics','lyrics','Lyrics',S.cineLyrics)}</div>${trio(playB())}<div>${like()}${ib('cine','close','Close')}</div></div></div>`},
   draw(){const c=$('#cine');c.hidden=!S.cine;if(!S.cine){c.shown='';c.innerHTML='';return}
     c.style.setProperty('--tint',tint(rgbOf(cur().al)));if(put(c,this.html())){if(S.cineLyrics)follow(true);tick()}},
