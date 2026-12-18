@@ -64,6 +64,7 @@ body{user-select:none}input{user-select:text}
 .link{display:block;margin:16px auto 0;color:var(--accent);font-weight:600;padding:6px 10px;border-radius:5px}.link:hover{background:var(--hover)}
 .choose{max-height:300px;overflow:auto;margin:14px -8px 0;scrollbar-width:thin}
 .choose button{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;border-radius:5px}.choose svg{width:20px;height:20px;color:var(--accent)}.choose button:hover{background:var(--hover)}.choose [aria-checked=true]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--accent)}
+.favb{margin:-6px 0 18px;align-items:center;gap:12px}.compact .favb{margin:0 6px 8px}
 .hint{margin-top:12px;font-size:13px}[data-style=pixel] .hint{font-size:20px}.dlg .acts{flex-wrap:wrap}
 
 /* the playing song */

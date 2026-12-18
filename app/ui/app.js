@@ -5,8 +5,8 @@ const by=t=>t.artist||t.al.artist;
 // playlists in the library you're using
 const LISTS=[];
 const ACC={Pink:['#d4246b','#ff6a9c'],Blue:['#0a64c8','#62b1ff'],Violet:['#6a45d8','#b39bff'],Green:['#0b7a55','#4fd6a2']};
-const S={setup:0,autoplay:true,fade:false,match:true,tray:true,tabS:'look',cine:false,cineLyrics:false,sync:false,words:false,plMode:'apple',icons:{},n:120,signed:false,auth:'',authMsg:'',style:'clean',pxArt:true,rpc:false,dir:'sidebar',theme:'dark',acc:'Pink',view:{t:'albums'},back:[],q:'',open:null,queue:[],qi:0,pos:0,playing:false,panel:null,tab:'queue',lib:null,plist:null,adding:false,addq:'',mini:false,shuffle:false,repeat:false,vol:70,liked:new Set()};
-const KEEP=['style','pxArt','rpc','dir','theme','acc','vol','shuffle','repeat','signed','setup','plMode','icons','sync','words','autoplay','fade','match','cineLyrics','tray'];
+const S={setup:0,autoplay:true,fade:false,match:true,tray:true,tabS:'look',cine:false,cineLyrics:false,sync:false,words:false,favBoth:false,plMode:'apple',icons:{},n:120,signed:false,auth:'',authMsg:'',style:'clean',pxArt:true,rpc:false,dir:'sidebar',theme:'dark',acc:'Pink',view:{t:'albums'},back:[],q:'',open:null,queue:[],qi:0,pos:0,playing:false,panel:null,tab:'queue',lib:null,plist:null,adding:false,addq:'',mini:false,shuffle:false,repeat:false,vol:70,liked:new Set()};
+const KEEP=['style','pxArt','rpc','dir','theme','acc','vol','shuffle','repeat','signed','setup','plMode','icons','sync','words','favBoth','autoplay','fade','match','cineLyrics','tray'];
 const saved=Store.load();
 KEEP.forEach(k=>{if(saved[k]!==undefined)S[k]=saved[k]});
 if(!['sidebar','covers','compact'].includes(S.dir))S.dir='sidebar';
@@ -114,6 +114,8 @@ const addBox=l=>`<section class="addbox" data-l="${l}"><h2>Add songs</h2><label 
 // Back lives on the page it leaves, and says where it goes
 const placeName=b=>b.q&&b.q.trim()?'Results':b.view.t==='album'?ALBUMS[b.view.id]?.title:b.view.t==='list'?LISTS[b.view.id]?.name:{albums:'Albums',songs:'Songs',favs:'Favorites',settings:'Settings'}[b.view.t];
 const backLink=()=>{const b=S.back.at(-1),n=b&&placeName(b);return n?`<button class="backlink" data-act="back" data-v="">${ic('back')}<span class="cut">${esc(n)}</span></button>`:''};
+// in the library that lives here, favorites can come over from Apple Music the same two ways playlists do
+const favFrom=()=>!Lib.on||!Lib.local?'':S.favBoth?`<div class="acts favb"><span class="dim">Also in Apple Music</span><button class="btn" data-act="favstop" data-v="">Stop keeping in both</button></div>`:`<div class="acts favb"><button class="btn" data-act="favbring" data-v="">${ic('heartf')}Bring in from Apple Music</button></div>`;
 const noFavs=()=>empty('No favorites yet','Click the heart while a song plays, or right-click any song.');
 // what every page shows until you sign in
 const welcome=()=>Apple.token?empty('Sign in to Apple Music',`Your library, playlists and full songs show up here.${S.authMsg?`<br><span class="bad" role="alert">${esc(S.authMsg)}</span>`:''}<br><button class="btn pri" style="margin-top:16px" data-act="signin" data-v=""${S.auth==='busy'?' disabled':''}>${S.auth==='busy'?'Waiting for Apple\u2026':'Sign in'}</button>`,'apollo')
@@ -127,7 +129,7 @@ function main(){
     return `${backLink()}<h1>Results</h1><div class="${h.busy?'stale':''}">${h.albums.length?grid(h.albums.slice(0,6))+'<div style="height:24px"></div>':''}${rows(h.songs,'q:','wide')}</div>`}
   if(v.t==='settings')return settings();
   if(v.t==='songs'){const l=libSongs();return title('Songs',l.length+' songs','discus')+(l.length?rows(l.slice(0,S.n),'s:','wide'):Lib.blank())}
-  if(v.t==='favs'){if(Lib.on)Lib.favorites();const l=favs(),busy=Lib.on&&Lib.looking;return title('Favorites',l.length===1?'1 song':l.length+' songs','antinous')+(l.length?rows(l.slice(0,S.n),'f:','wide'):busy?loadRows:noFavs())}
+  if(v.t==='favs'){if(Lib.on)Lib.favorites();const l=favs(),busy=Lib.on&&Lib.looking;return title('Favorites',l.length===1?'1 song':l.length+' songs','antinous')+favFrom()+(l.length?rows(l.slice(0,S.n),'f:','wide'):busy?loadRows:noFavs())}
   if(v.t==='album'){const a=ALBUMS[v.id];return `${backLink()}<div class="hero"><img src="${cover(a,42)}" alt=""><div><h1>${esc(a.title)}</h1><p class="dim">${credit(a)}</p>${acts('a:'+v.id,keepBtn(a))}</div></div>${songs(a,'a:'+v.id,'')}`}
   if(v.t==='list'){const p=LISTS[v.id],src='p:'+v.id;
     const n=p.ids&&p.ids.length,add=p.canEdit!==false;
@@ -197,7 +199,7 @@ function compactMain(){
   if(out())return welcome();
   if(S.tab==='queue')return `<div style="height:8px"></div>`+queue();
   if(S.tab==='lyrics')return lyrics();
-  if(S.plist==='favs'){if(Lib.on)Lib.favorites();return `<div class="sub">${ib('libback','back','Back to library')}<span class="cut">Favorites</span></div>${favs().length?rows(favs().slice(0,S.n),'f:','art'):Lib.on&&Lib.looking?loading:noFavs()}`}
+  if(S.plist==='favs'){if(Lib.on)Lib.favorites();return `<div class="sub">${ib('libback','back','Back to library')}<span class="cut">Favorites</span></div>${favFrom()}${favs().length?rows(favs().slice(0,S.n),'f:','art'):Lib.on&&Lib.looking?loading:noFavs()}`}
   if(S.plist!=null){const p=LISTS[S.plist];return `<div class="sub">${ib('libback','back','Back to library')}<span class="cut">${esc(p.name)}</span></div>${songs(p,'p:'+S.plist,'art')}${p.ids&&p.canEdit!==false?addBox(S.plist):''}`}
   if(S.lib!=null){const a=ALBUMS[S.lib];return `<div class="sub">${ib('libback','back','Back to library')}<span class="cut">${esc(a.title)}</span></div>${songs(a,'a:'+a.ix,'')}`}
   return find()+`<div id="lib">${libList()}</div>`}
@@ -317,6 +319,11 @@ const A={
   choose(v){const y=$('.choose').scrollTop;draft.pick=+v;bringDialog();$('.choose').scrollTop=y;$(`.choose [data-v="${v}"]`).focus({preventScroll:true});return 1},
   dobring(v){const p=draft.list[draft.pick];$('#dlg').close();if(v==='copy')toast(`Copying ${p.name}\u2026`);
     Lib.bring(p,v==='share').then(i=>{if(S.dir==='compact'){S.tab='library';S.plist=i}else go({t:'list',id:i});draw(true);save();toast(v==='share'?`${p.name} is in both now`:`Copied ${p.name}`)}).catch(e=>{console.error(e);toast('Couldn\u2019t bring it in. Try again.')});return 1},
+  favbring(){draft={list:null,fav:true};const d=$('#dlg');d.innerHTML=`<form id="mk"><h1 id="dlgT">Bring in your favorites</h1><p class="dim hint">Keep in both: the heart here is your Apple Music favorite, both ways.<br>Make a copy: they\u2019re copied here once. After that the heart only changes this app.</p>
+    <div class="acts"><button type="button" class="btn" data-act="cancel" data-v="">Cancel</button><button type="button" class="btn" data-act="dofav" data-v="copy">Make a copy</button><button type="button" class="btn pri" data-act="dofav" data-v="share">Keep in both</button></div></form>`;d.showModal();return 1},
+  dofav(v){$('#dlg').close();toast('Looking through your Apple Music favorites\u2026');
+    Lib.favBring(v==='share').then(n=>{draw();save();toast(v==='share'?'Favorites are in both now':n?`Copied ${n} favorite${n===1?'':'s'}`:'Nothing new to copy')}).catch(e=>{console.error(e);draw();toast('Couldn\u2019t bring them in. Try again.')});draw();return 1},
+  favstop(){Lib.favStop();toast('Favorites only change here now')},
   unshare(v){const [p]=LISTS.splice(v,1);S.view={t:'albums'};S.back=[];S.plist=null;toast(`${p.name} is only in Apple Music now`)},
   checkup(){checkUpdate(true);return 1},update(){S.upMsg='Updating\u2026';draw();ask('install_update').catch(e=>{console.error(e);S.upMsg='The update didn\u2019t install. Try again.';draw()});return 1},
   newlist(v){newList(v);return 1},cancel(){$('#dlg').close();return 1},

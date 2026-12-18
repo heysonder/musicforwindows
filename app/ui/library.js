@@ -20,7 +20,9 @@ const guess=n=>(GUESS.find(([,r])=>r.test(n))||['songs'])[0];
 const Lib={
   on:false,boot:false,bootFailed:false,listsReady:false,
   // Two separate libraries: the real one, and one that never leaves this app. albums and songs point at whichever is in use.
-  apple:{albums:[],songs:[],state:''},mine:{albums:[],songs:[],state:'ok'},albums:[],songs:[],get state(){return(this.local?this.mine:this.apple).state},get local(){return S.plMode==='local'},trackAt:new Map(),albumAt:new Map(),found:new Map(),
+  apple:{albums:[],songs:[],state:''},mine:{albums:[],songs:[],state:'ok'},albums:[],songs:[],get state(){return(this.local?this.mine:this.apple).state},get local(){return S.plMode==='local'},
+  // whose favorites the heart changes: Apple Music's, or the ones that only live here
+  get both(){return !this.local||!!S.favBoth},get looking(){return !!this.favBusy},trackAt:new Map(),albumAt:new Map(),found:new Map(),
   api(path,params,body,method){return Apple.kit.api.music(path,params,body!==undefined||method?{fetchOptions:{method:method||'POST',...(body?{body:JSON.stringify(body)}:{})}}:undefined).then(r=>r.data)},
   get store(){return Apple.kit.storefrontCountryCode||Apple.kit.storefrontId||'us'},
   // every page of a list, in order, a few at a time
@@ -54,12 +56,12 @@ const Lib={
     const s=Store.load(),m=s.mineLib||{};this.mine.albums=(m.albums||[]).map(a=>this.unpackAlbum(a));this.mine.songs=(m.songs||[]).map(x=>this.unpackSong(x));this.mine.liked=new Set((s.mineLiked||[]).map(x=>this.unpackSong(x)));this.apple.liked=new Set();
     this.use();if(go)toggle(),draw()},
   // show the library for the current setting, loading the Apple Music one the first time it's needed
-  use(){const at=this.local?this.mine:this.apple;this.albums=at.albums;this.songs=at.songs;S.liked=at.liked;S.n=120;this.found.clear();TRACKS.forEach(t=>t.asked=false);
+  use(){const at=this.local?this.mine:this.apple;this.albums=at.albums;this.songs=at.songs;S.liked=(this.both?this.apple:this.mine).liked;S.n=120;this.found.clear();TRACKS.forEach(t=>t.asked=false);
     this.lists();if(!this.local&&!['loading','ok'].includes(at.state))this.loadApple();draw()},
   async loadApple(){const at=this.apple;at.state='loading';at.albums.length=at.songs.length=0;const show=()=>{if(!this.local)draw()};
     try{await this.all('/v1/me/library/albums',{},p=>{const first=!at.albums.length;p.filter(r=>r.attributes).forEach(r=>at.albums.push(this.album(r).ix));if(first)S.arrive=true;show()});
       await this.all('/v1/me/library/songs',{},p=>{at.songs.push(...this.tracks(p));if(S.view.t==='songs'||at.songs.length<=100)show()});at.state='ok'}
-    catch(e){console.error('library',e);at.state='error'}show()},
+    catch(e){console.error('library',e);at.state='error'}draw()},
   blank(){if(this.boot&&this.bootFailed)return empty('Couldn\u2019t reach Apple Music',`${esc(S.authMsg)}<br><button class="btn pri" style="margin-top:16px" data-act="retry" data-v="">Try again</button>`);return this.boot||this.state==='loading'?(S.view.t==='songs'?loadRows:loadGrid):this.state==='error'?empty('Couldn\u2019t load your library','Check your internet, then close the app and open it again.'):empty('Nothing here yet','Search for music, then right-click it and choose Add to library.')},
 
   // songs inside an album or playlist
@@ -133,18 +135,26 @@ const Lib={
 
   // hearts, and the artist's picture for Discord, looked up once per song
   // Apple only says whether a given song is a favorite, so ask about the whole library once, a hundred at a time
-  async favorites(){if(this.local||this.looked||this.looking||this.apple.state!=='ok')return;this.looking=true;
-    try{const ids=this.apple.songs.filter(i=>TRACKS[i].catId);for(let k=0;k<ids.length;k+=100){const part=ids.slice(k,k+100);
+  favorites(force){if(this.looked||!force&&(!this.both||this.wait>Date.now()))return Promise.resolve();return this.favBusy||(this.favBusy=this.scan().finally(()=>{this.favBusy=null}))},
+  async scan(){
+    try{if(this.apple.state!=='ok'){if(!this.local||this.apple.state==='loading')return;await this.loadApple();if(this.apple.state!=='ok')throw new Error('library')}
+      const ids=this.apple.songs.filter(i=>TRACKS[i].catId);for(let k=0;k<ids.length;k+=100){const part=ids.slice(k,k+100);
         const r=await this.api('/v1/me/ratings/songs',{ids:part.map(i=>TRACKS[i].catId).join(',')}).catch(e=>{if((e.status||e.data?.status)===404||/not.?found/i.test(`${e.errorCode||''} ${e.message||''}`))return null;throw e});
-        const yes=new Set((r?.data||[]).filter(x=>x.attributes?.value===1).map(x=>x.id)),had=this.apple.liked.size;part.forEach(i=>{if(yes.has(TRACKS[i].catId))this.apple.liked.add(i)});if(this.apple.liked.size!==had&&!this.local)draw()}
-      this.looked=true}catch(e){console.error('favorites',e);setTimeout(()=>{this.looking=false},5000);draw();return}
-    this.looking=false;draw()},
-  rate(t,on){if(this.local)return;const p=t.catId?`/v1/me/ratings/songs/${t.catId}`:`/v1/me/ratings/library-songs/${t.libId}`;
+        const yes=new Set((r?.data||[]).filter(x=>x.attributes?.value===1).map(x=>x.id)),had=this.apple.liked.size;part.forEach(i=>{if(yes.has(TRACKS[i].catId))this.apple.liked.add(i)});if(this.apple.liked.size!==had&&this.both)draw()}
+      this.looked=true}catch(e){console.error('favorites',e);this.wait=Date.now()+5000}
+    setTimeout(draw)},
+  // Bringing Apple Music favorites into the library that lives here. A copy goes its own way: the heart only changes
+  // this app. Kept in both, the heart is the Apple Music favorite, and hearts made here join it.
+  async favBring(share){await this.favorites(true);if(!this.looked)throw new Error('favorites');const theirs=this.apple.liked,mine=this.mine.liked;
+    if(!share){const had=mine.size;[...theirs].forEach(i=>mine.add(i));return mine.size-had}
+    const news=[...mine].filter(i=>!theirs.has(i));news.forEach(i=>theirs.add(i));S.favBoth=true;S.liked=theirs;news.forEach(i=>this.rate(TRACKS[i],true));return theirs.size},
+  favStop(){this.apple.liked.forEach(i=>this.mine.liked.add(i));S.favBoth=false;S.liked=this.mine.liked},
+  rate(t,on){if(!this.both)return;const p=t.catId?`/v1/me/ratings/songs/${t.catId}`:`/v1/me/ratings/library-songs/${t.libId}`;
     this.api(p,{},on?{type:'rating',attributes:{value:1}}:undefined,on?'PUT':'DELETE').catch(e=>{console.error('favorite',e);const l=this.apple.liked;on?l.delete(t.i):l.add(t.i);draw();toast('Couldn\u2019t save that. Try again.')})},
   // waits until you settle on a song, so skipping around doesn't flood Apple
   about(t){clearTimeout(this.later);if(!t.asked&&t.catId)this.later=setTimeout(()=>{if(cur()===t)this.lookUp(t)},1200)},
   lookUp(t){t.asked=true;
-    if(!this.local)this.api(`/v1/me/ratings/songs/${t.catId}`).then(r=>{if(r.data?.[0]?.attributes?.value===1){this.apple.liked.add(t.i);if(cur()===t)draw()}}).catch(()=>{});
+    if(this.both)this.api(`/v1/me/ratings/songs/${t.catId}`).then(r=>{if(r.data?.[0]?.attributes?.value===1){this.apple.liked.add(t.i);if(cur()===t)draw()}}).catch(()=>{});
     this.api(`/v1/catalog/${this.store}/songs/${t.catId}`,{include:'artists'}).then(r=>{const u=r.data?.[0]?.relationships?.artists?.data?.[0]?.attributes?.artwork?.url;if(u){t.face=artUrl(u,256);if(cur()===t){announce();if(S.view.t==='settings'||S.tab==='settings')draw()}}}).catch(e=>console.error('artist picture',e))}
 };
 
